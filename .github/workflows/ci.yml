@@ -15,8 +15,8 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - name: Bill review engine regression test
-        run: npm run test:billreview
+      - name: Demo engine regression tests
+        run: npm run test:demos
       - name: Build (warnings fail the build, as on Vercel)
         run: npm run build
         env:

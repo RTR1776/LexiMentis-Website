@@ -33,7 +33,7 @@
       ]
     },
     {
-      "source": "/api/(.*)",
+      "source": "/api/(availability|book)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -44,6 +44,9 @@
   ],
   "functions": {
     "api/review.mjs": {
+      "maxDuration": 60
+    },
+    "api/contract-review.mjs": {
       "maxDuration": 60
     }
   }

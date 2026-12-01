@@ -260,6 +260,7 @@ const services = [
     icon: 'FileCheck2',
     title: 'Contract Review Automation',
     shortTitle: 'Contract Review',
+    demo: '/contract-review',
     summary:
       'Playbook-driven AI review that flags deviations and risky terms for attorney attention.',
     metaDescription:

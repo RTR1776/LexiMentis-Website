@@ -18,7 +18,7 @@ export const PRICING = {
 const API_URL = 'https://api.anthropic.com/v1/messages';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function callClaude({ system, user, model, effort, key, schema }) {
+export async function callClaude({ system, user, model, effort, key, schema }) {
   const body = {
     model,
     max_tokens: 16000,
