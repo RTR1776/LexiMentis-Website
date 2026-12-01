@@ -2,7 +2,7 @@
  * Minimal Google Calendar client using a stored OAuth refresh token.
  * No SDK: plain fetch against the REST API keeps the function small.
  *
- * Required env vars (see BOOKING-SETUP.md):
+ * Required env vars (see SETUP.md):
  *   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN
  * Optional:
  *   GOOGLE_CALENDAR_ID   calendar that receives bookings (default "primary")

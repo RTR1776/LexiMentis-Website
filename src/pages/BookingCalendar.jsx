@@ -43,7 +43,7 @@ const expectations = [
 ];
 
 const inputClass =
-  'w-full rounded-lg border border-neutral-300 bg-white p-2.5 text-secondary-900 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200 dark:border-secondary-600 dark:bg-secondary-900 dark:text-white';
+  'w-full rounded-md border border-rule bg-paper p-2.5 text-ink focus:border-ai focus:outline-none';
 
 const BookingCalendar = () => {
   const [searchParams] = useSearchParams();
@@ -161,17 +161,17 @@ const BookingCalendar = () => {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-50 dark:bg-secondary-900">
+    <div className="pb-20">
       <SEO
         title="Book a Consultation"
         description="Schedule a free 30-minute consultation with L.J. Cox about legal AI, legal spend, or legal operations analytics."
         canonical="/book"
       />
 
-      <section className="bg-gradient-to-br from-accent-800 to-accent-900 pb-14 pt-32 text-white dark:to-secondary-900">
-        <div className="mx-auto max-w-4xl px-6 text-center">
-          <h1 className="mb-4 text-4xl font-bold md:text-5xl">Book a Free Consultation</h1>
-          <p className="mx-auto max-w-2xl text-xl text-accent-100">
+      <section className="wrap pb-8 pt-10 sm:pt-16">
+        <div>
+          <h1 className="text-4xl text-ink sm:text-5xl">Book a call</h1>
+          <p className="mt-4 prose-measure text-lg text-ink-2">
             {presetService
               ? `Let's talk about ${presetService.shortTitle} for your organization.`
               : 'Thirty minutes to talk through your legal operations or AI challenge and whether there is a practical fix.'}
@@ -179,13 +179,13 @@ const BookingCalendar = () => {
         </div>
       </section>
 
-      <section className="py-12">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-6 lg:grid-cols-3">
+      <section>
+        <div className="wrap grid grid-cols-1 gap-8 lg:grid-cols-3">
           {/* Booking panel */}
           <div className="order-1 lg:order-2 lg:col-span-2">
-            <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm dark:border-secondary-700 dark:bg-secondary-800">
+            <div className="overflow-hidden rounded-xl border border-rule bg-panel">
               {mode && mode !== 'live' && step !== 'done' && (
-                <div className="border-b border-amber-200 bg-amber-50 px-6 py-2 text-sm text-amber-900">
+                <div className="border-b border-caution/30 bg-caution-soft px-6 py-2 text-sm text-ink">
                   {mode === 'demo'
                     ? 'Test mode: sample times shown and nothing is booked on this site.'
                     : 'Test mode: real availability, but bookings here do not create calendar events.'}
@@ -194,21 +194,21 @@ const BookingCalendar = () => {
 
               {state === 'loading' && (
                 <div className="flex h-80 items-center justify-center" aria-live="polite">
-                  <div className="h-10 w-10 animate-spin rounded-full border-2 border-primary-500 border-t-transparent" />
-                  <span className="ml-3 text-secondary-600 dark:text-neutral-300">Loading available times…</span>
+                  <div className="h-10 w-10 animate-spin rounded-full border-2 border-ai border-t-transparent" />
+                  <span className="ml-3 text-ink-2">Loading available times…</span>
                 </div>
               )}
 
               {state === 'unavailable' && (
                 <div className="flex flex-col items-center px-6 py-16 text-center">
-                  <CalendarDays className="mb-4 h-12 w-12 text-accent-600" aria-hidden="true" />
-                  <h2 className="mb-2 text-xl font-bold text-secondary-900 dark:text-white">Online booking is unavailable right now</h2>
-                  <p className="mb-6 max-w-md text-secondary-600 dark:text-neutral-300">
+                  <CalendarDays className="mb-4 h-12 w-12 text-muted" aria-hidden="true" />
+                  <h2 className="mb-2 text-xl text-ink">Online booking is unavailable right now</h2>
+                  <p className="mb-6 max-w-md text-ink-2">
                     Email a few times that work for you and you'll get a calendar invitation back, usually the same day.
                   </p>
                   <a
                     href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Consultation request')}`}
-                    className="btn btn-primary inline-flex items-center"
+                    className="button-ink"
                   >
                     <Mail className="mr-2 h-4 w-4" aria-hidden="true" />
                     Email {CONTACT_EMAIL}
@@ -219,21 +219,21 @@ const BookingCalendar = () => {
               {state === 'ready' && step === 'pick' && (
                 <div className="p-6">
                   <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                    <h2 className="text-xl font-bold text-secondary-900 dark:text-white">Choose a time</h2>
-                    <span className="inline-flex items-center text-sm text-secondary-500 dark:text-neutral-400">
+                    <h2 className="text-xl text-ink">Choose a time</h2>
+                    <span className="inline-flex items-center text-sm text-muted">
                       <Globe className="mr-1 h-4 w-4" aria-hidden="true" />
                       Times in {tzLabel}
                     </span>
                   </div>
 
                   {error && (
-                    <p className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700" role="alert">{error}</p>
+                    <p className="mb-4 rounded-md bg-pen-soft p-3 text-sm text-pen" role="alert">{error}</p>
                   )}
 
                   {days.length === 0 ? (
-                    <p className="py-10 text-center text-secondary-600 dark:text-neutral-300">
+                    <p className="py-10 text-center text-ink-2">
                       No openings in the next few weeks.{' '}
-                      <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-primary-600 underline">Email instead</a>.
+                      <a href={`mailto:${CONTACT_EMAIL}`} className="link-ink">Email instead</a>.
                     </p>
                   ) : (
                     <>
@@ -249,8 +249,8 @@ const BookingCalendar = () => {
                               onClick={() => setSelectedDay(d.key)}
                               className={`flex min-w-[4.5rem] flex-shrink-0 flex-col items-center rounded-lg border px-3 py-2 transition ${
                                 active
-                                  ? 'border-primary-500 bg-primary-500 text-white'
-                                  : 'border-neutral-200 text-secondary-800 hover:border-primary-300 dark:border-secondary-600 dark:text-neutral-200'
+                                  ? 'border-ink bg-ink text-paper'
+                                  : 'border-rule text-ink hover:border-ink/50'
                               }`}
                             >
                               <span className="text-xs uppercase">{fmtDay(d.first, { weekday: 'short' })}</span>
@@ -267,7 +267,7 @@ const BookingCalendar = () => {
                             key={s}
                             type="button"
                             onClick={() => chooseSlot(s)}
-                            className="rounded-lg border border-neutral-200 py-2.5 font-medium text-secondary-800 transition hover:border-primary-500 hover:bg-primary-50 hover:text-primary-700 dark:border-secondary-600 dark:text-neutral-200 dark:hover:bg-primary-900/30"
+                            className="num rounded-md border border-rule py-2.5 font-medium text-ink transition hover:border-ai hover:bg-ai-soft"
                           >
                             {fmtTime(s)}
                           </button>
@@ -283,38 +283,38 @@ const BookingCalendar = () => {
                   <button
                     type="button"
                     onClick={() => setStep('pick')}
-                    className="mb-4 inline-flex items-center text-sm font-medium text-secondary-600 hover:text-primary-600 dark:text-neutral-300"
+                    className="mb-4 inline-flex items-center text-sm font-medium text-ink-2 hover:text-ink"
                   >
                     <ArrowLeft className="mr-1 h-4 w-4" aria-hidden="true" />
                     Change time
                   </button>
-                  <div className="mb-6 flex items-center rounded-lg bg-neutral-100 p-4 dark:bg-secondary-700">
-                    <Clock className="mr-3 h-5 w-5 flex-shrink-0 text-primary-500" aria-hidden="true" />
+                  <div className="mb-6 flex items-center rounded-md bg-paper p-4">
+                    <Clock className="mr-3 h-5 w-5 flex-shrink-0 text-pen" aria-hidden="true" />
                     <div>
-                      <p className="font-semibold text-secondary-900 dark:text-white">{fmtLong(selectedSlot)}</p>
-                      <p className="text-sm text-secondary-600 dark:text-neutral-300">30 minutes · Google Meet · {tzLabel}</p>
+                      <p className="font-semibold text-ink">{fmtLong(selectedSlot)}</p>
+                      <p className="text-sm text-ink-2">30 minutes · Google Meet · {tzLabel}</p>
                     </div>
                   </div>
 
                   {error && (
-                    <p className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700" role="alert">{error}</p>
+                    <p className="mb-4 rounded-md bg-pen-soft p-3 text-sm text-pen" role="alert">{error}</p>
                   )}
 
                   <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <label className="block">
-                      <span className="mb-1 block text-sm font-medium text-secondary-700 dark:text-neutral-200">Name *</span>
+                      <span className="mb-1 block text-sm font-medium text-ink-2">Name *</span>
                       <input name="name" required minLength={2} maxLength={100} autoComplete="name" value={form.name} onChange={onChange} className={inputClass} />
                     </label>
                     <label className="block">
-                      <span className="mb-1 block text-sm font-medium text-secondary-700 dark:text-neutral-200">Work email *</span>
+                      <span className="mb-1 block text-sm font-medium text-ink-2">Work email *</span>
                       <input name="email" type="email" required maxLength={200} autoComplete="email" value={form.email} onChange={onChange} className={inputClass} />
                     </label>
                     <label className="block">
-                      <span className="mb-1 block text-sm font-medium text-secondary-700 dark:text-neutral-200">Organization</span>
+                      <span className="mb-1 block text-sm font-medium text-ink-2">Organization</span>
                       <input name="company" maxLength={120} autoComplete="organization" value={form.company} onChange={onChange} className={inputClass} />
                     </label>
                     <label className="block">
-                      <span className="mb-1 block text-sm font-medium text-secondary-700 dark:text-neutral-200">Topic</span>
+                      <span className="mb-1 block text-sm font-medium text-ink-2">Topic</span>
                       <select name="topic" value={form.topic} onChange={onChange} className={inputClass}>
                         <option value="">Choose one (optional)</option>
                         {services.map((s) => (
@@ -324,9 +324,9 @@ const BookingCalendar = () => {
                       </select>
                     </label>
                     <label className="block md:col-span-2">
-                      <span className="mb-1 block text-sm font-medium text-secondary-700 dark:text-neutral-200">What would you like to discuss?</span>
+                      <span className="mb-1 block text-sm font-medium text-ink-2">What would you like to discuss?</span>
                       <textarea name="notes" rows={4} maxLength={2000} value={form.notes} onChange={onChange} className={inputClass} />
-                      <span className="mt-1 block text-xs text-secondary-500 dark:text-neutral-400">
+                      <span className="mt-1 block text-xs text-muted">
                         Please don't include confidential client information.
                       </span>
                     </label>
@@ -342,7 +342,7 @@ const BookingCalendar = () => {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="btn btn-primary mt-6 inline-flex w-full items-center justify-center disabled:opacity-60"
+                    className="button-ink mt-6 w-full disabled:opacity-60"
                   >
                     {submitting ? 'Booking…' : 'Confirm booking'}
                   </button>
@@ -351,29 +351,29 @@ const BookingCalendar = () => {
 
               {step === 'done' && result && (
                 <div className="flex flex-col items-center px-6 py-14 text-center">
-                  <CheckCircle2 className="mb-4 h-14 w-14 text-green-600" aria-hidden="true" />
-                  <h2 className="mb-2 text-2xl font-bold text-secondary-900 dark:text-white">You're booked</h2>
-                  <p className="mb-1 font-semibold text-secondary-800 dark:text-neutral-100">{fmtLong(result.start)}</p>
-                  <p className="mb-6 text-sm text-secondary-500 dark:text-neutral-400">{tzLabel}</p>
+                  <CheckCircle2 className="mb-4 h-14 w-14 text-ledger" aria-hidden="true" />
+                  <h2 className="mb-2 text-2xl text-ink">You're booked</h2>
+                  <p className="mb-1 font-semibold text-ink-2">{fmtLong(result.start)}</p>
+                  <p className="mb-6 text-sm text-muted">{tzLabel}</p>
                   {result.mode === 'live' ? (
-                    <p className="mb-6 max-w-md text-secondary-600 dark:text-neutral-300">
+                    <p className="mb-6 max-w-md text-ink-2">
                       A calendar invitation with the meeting link is on its way to {form.email}.
                     </p>
                   ) : (
-                    <p className="mb-6 max-w-md rounded-lg bg-amber-50 p-3 text-sm text-amber-900">{result.note}</p>
+                    <p className="mb-6 max-w-md rounded-md bg-caution-soft p-3 text-sm text-ink">{result.note}</p>
                   )}
                   <div className="flex flex-wrap justify-center gap-3">
                     {result.meetLink && (
-                      <a href={result.meetLink} target="_blank" rel="noopener noreferrer" className="btn btn-primary inline-flex items-center">
+                      <a href={result.meetLink} target="_blank" rel="noopener noreferrer" className="button-ink">
                         <Video className="mr-2 h-4 w-4" aria-hidden="true" />
                         Meet link
                       </a>
                     )}
-                    <a href={googleCalUrl(result)} target="_blank" rel="noopener noreferrer" className="btn btn-secondary inline-flex items-center">
+                    <a href={googleCalUrl(result)} target="_blank" rel="noopener noreferrer" className="button-line">
                       <CalendarDays className="mr-2 h-4 w-4" aria-hidden="true" />
                       Add to Google Calendar
                     </a>
-                    <Link to="/services" className="btn border border-neutral-300 text-secondary-800 hover:bg-neutral-100 dark:border-secondary-600 dark:text-white dark:hover:bg-secondary-700">
+                    <Link to="/services" className="button-line">
                       Browse services
                     </Link>
                   </div>
@@ -384,23 +384,23 @@ const BookingCalendar = () => {
 
           {/* What to expect */}
           <aside className="order-2 lg:order-1 lg:col-span-1">
-            <div className="rounded-xl border border-neutral-200 bg-white p-6 dark:border-secondary-700 dark:bg-secondary-800">
-              <h2 className="mb-4 text-xl font-bold text-secondary-900 dark:text-white">What to expect</h2>
+            <div className="rounded-xl border border-rule bg-panel p-6">
+              <h2 className="mb-4 text-xl text-ink">What to expect</h2>
               <ul className="mb-6 space-y-3">
                 {expectations.map((item) => (
-                  <li key={item} className="flex text-secondary-700 dark:text-neutral-300">
-                    <CheckCircle2 className="mr-2 mt-0.5 h-5 w-5 flex-shrink-0 text-primary-500" aria-hidden="true" />
+                  <li key={item} className="flex text-ink-2">
+                    <CheckCircle2 className="mr-2 mt-0.5 h-5 w-5 flex-shrink-0 text-pen" aria-hidden="true" />
                     {item}
                   </li>
                 ))}
               </ul>
-              <h3 className="mb-2 font-semibold text-secondary-900 dark:text-white">Helpful to have ready</h3>
-              <p className="mb-6 text-secondary-600 dark:text-neutral-400">
+              <h3 className="mb-2 font-semibold text-ink">Helpful to have ready</h3>
+              <p className="mb-6 text-muted">
                 A rough sense of document or invoice volumes, the systems you use today, and what success would look like.
               </p>
-              <p className="text-sm text-secondary-600 dark:text-neutral-400">
+              <p className="text-sm text-muted">
                 Prefer email?{' '}
-                <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-primary-600 hover:underline dark:text-primary-400">
+                <a href={`mailto:${CONTACT_EMAIL}`} className="link-ink">
                   {CONTACT_EMAIL}
                 </a>
               </p>

@@ -1,144 +1,94 @@
-import React, { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
+import React, { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
-import { Moon, Sun } from 'lucide-react';
 import Logo from './Logo';
 
+const NAV = [
+  { name: 'Bill review demo', path: '/bill-review' },
+  { name: 'Services', path: '/services' },
+  { name: 'About', path: '/about' },
+];
+
 const Header = ({ scrolled }) => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const { darkMode, toggleDarkMode } = useTheme();
-  
-  const navItems = [
-    { name: 'Home', path: '/' },
-    { name: 'Services', path: '/services' },
-    { name: 'About', path: '/about' },
-    { name: 'Demo', path: '/demo' },
-  ];
+  const { pathname } = useLocation();
+
+  useEffect(() => setOpen(false), [pathname]);
+
+  const linkClass = ({ isActive }) =>
+    `relative py-1 text-[15px] font-medium transition-colors ${
+      isActive ? 'text-ink after:absolute after:inset-x-0 after:-bottom-[17px] after:h-0.5 after:bg-pen' : 'text-ink-2 hover:text-ink'
+    }`;
+
+  const themeButton = (
+    <button
+      type="button"
+      onClick={toggleDarkMode}
+      className="rounded-md p-2 text-ink-2 hover:bg-ink/[0.06] hover:text-ink"
+      aria-label={darkMode ? 'Use light theme' : 'Use dark theme'}
+    >
+      {darkMode ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
+    </button>
+  );
 
   return (
-    <header 
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        scrolled 
-          ? darkMode 
-            ? 'bg-secondary-800 shadow-md shadow-secondary-900/20 py-2' 
-            : 'bg-white shadow-md py-2'
-          : darkMode 
-            ? 'bg-secondary-800/95 backdrop-blur py-4' 
-            : 'bg-white/95 backdrop-blur py-4'
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b bg-paper/90 backdrop-blur transition-colors ${
+        scrolled ? 'border-rule' : 'border-transparent'
       }`}
     >
-      <div className="container-custom flex items-center justify-between">
-        <Logo size="md" />
-        
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex space-x-8">
-          {navItems.map((item) => (
-            <NavLink
-              key={item.name}
-              to={item.path}
-              className={({ isActive }) =>
-                `text-lg font-semibold transition-colors hover:text-primary-600 ${
-                  isActive 
-                    ? 'text-primary-600 font-bold' 
-                    : darkMode 
-                      ? scrolled ? 'text-white' : 'text-white font-bold' 
-                      : scrolled ? 'text-secondary-900 font-bold' : 'text-secondary-900 font-bold'
-                }`
-              }
-              end={item.path === '/'}
-            >
+      <div className="wrap flex h-16 items-center justify-between gap-6">
+        <Logo className="h-[22px] w-auto" />
+
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
+          {NAV.map((item) => (
+            <NavLink key={item.path} to={item.path} className={linkClass}>
               {item.name}
             </NavLink>
           ))}
         </nav>
-        
-        <div className="hidden md:flex items-center space-x-4">
-          <button
-            onClick={toggleDarkMode}
-            className={`p-2 rounded-full transition-colors ${
-              darkMode 
-                ? 'bg-secondary-700 hover:bg-secondary-600 text-white' 
-                : 'bg-neutral-100 hover:bg-neutral-200 text-secondary-900'
-            }`}
-            aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
-          >
-            {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-          </button>
 
-          <Link to="/book" className={`btn ${darkMode ? 'bg-primary-500 hover:bg-primary-600 text-white' : 'btn-primary'}`}>
-            Book a Consultation
+        <div className="hidden items-center gap-2 md:flex">
+          {themeButton}
+          <Link to="/book" className="button-ink px-4 py-2 text-sm">
+            Book a call
           </Link>
         </div>
-        
-        {/* Mobile Menu Button */}
-        <div className="md:hidden flex items-center space-x-2">
-          <button
-            onClick={toggleDarkMode}
-            className={`p-1.5 rounded-full transition-colors ${
-              darkMode 
-                ? 'bg-secondary-700 hover:bg-secondary-600 text-white' 
-                : 'bg-gray-100 hover:bg-gray-200 text-secondary-800'
-            }`}
-            aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
-          >
-            {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </button>
 
+        <div className="flex items-center gap-1 md:hidden">
+          {themeButton}
           <button
             type="button"
-            className={darkMode ? "text-white" : "text-secondary-800"}
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={mobileMenuOpen}
+            className="rounded-md p-2 text-ink"
+            onClick={() => setOpen((o) => !o)}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
           >
-            {mobileMenuOpen ? (
-              <XMarkIcon className="h-6 w-6" />
-            ) : (
-              <Bars3Icon className="h-6 w-6" />
-            )}
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
       </div>
-      
-      {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div className={`md:hidden ${darkMode ? 'bg-secondary-800' : 'bg-white'} shadow-lg absolute w-full`}>
-          <div className="px-4 pt-2 pb-4 space-y-1">
-            {navItems.map((item) => (
+
+      {open && (
+        <nav id="mobile-nav" className="border-t border-rule bg-paper md:hidden" aria-label="Main">
+          <div className="wrap flex flex-col py-3">
+            {NAV.map((item) => (
               <NavLink
-                key={item.name}
+                key={item.path}
                 to={item.path}
-                className={({ isActive }) =>
-                  `block px-3 py-2 rounded-md font-semibold ${
-                    isActive 
-                      ? darkMode 
-                        ? 'bg-secondary-700 text-white font-bold' 
-                        : 'bg-primary-50 text-primary-600 font-bold' 
-                      : darkMode 
-                        ? 'text-white hover:bg-secondary-700' 
-                        : 'text-secondary-900 hover:bg-gray-100'
-                  }`
-                }
-                onClick={() => setMobileMenuOpen(false)}
-                end={item.path === '/'}
+                className={({ isActive }) => `border-b border-rule py-3 text-lg ${isActive ? 'font-semibold text-ink' : 'text-ink-2'}`}
               >
                 {item.name}
               </NavLink>
             ))}
-            <Link
-              to="/book"
-              className={`block w-full text-center mt-4 ${
-                darkMode 
-                  ? 'bg-primary-500 hover:bg-primary-600 text-white py-2 px-4 rounded-lg'
-                  : 'btn btn-primary'
-              }`}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Book a Consultation
+            <Link to="/book" className="button-ink mt-4">
+              Book a call
             </Link>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );

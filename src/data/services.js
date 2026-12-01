@@ -11,6 +11,72 @@
 
 const services = [
   {
+    slug: 'legal-bill-review',
+    icon: 'Receipt',
+    title: 'Legal Bill Review & Spend Management',
+    shortTitle: 'Legal Bill Review',
+    demo: '/bill-review',
+    summary:
+      'Outside counsel invoices reviewed against your guidelines: code for the math, AI for the judgment calls, a person for every cut.',
+    metaDescription:
+      'Legal spend management and e-billing optimization consulting for corporate legal departments and insurers, led by a former AIG Director of Legal Invoice Review.',
+    heroSubheading:
+      'Turn outside counsel spend from a monthly surprise into a managed, measurable program.',
+    overview:
+      'Legal bill review is one of the few levers a claims or legal department controls every month, and it is usually understaffed. LexiMentis reviews invoices the way an experienced carrier auditor does: rates, math, increments, caps, and codes are checked by code, exactly; vague entries, block billing, clerical work, staffing, and code mismatches are judged by AI against your own guidelines; and a person approves every reduction. The same review works on the other side of the desk, so law firms and vendors can fix an invoice before it goes out. Around that, LexiMentis fixes the program itself: guidelines, e-billing rules, reviewer workflow, and rate strategy.',
+    problems: [
+      'Invoice review savings are low or unmeasured',
+      'Billing guidelines exist but are not enforced consistently',
+      'Rate negotiations happen without benchmark data',
+      'The e-billing platform is underused or misconfigured',
+    ],
+    deliverables: [
+      {
+        title: 'Program assessment',
+        description:
+          'Baseline of current savings, cycle time, guideline compliance, and reviewer workload.',
+      },
+      {
+        title: 'Billing guidelines',
+        description:
+          'Clear, enforceable outside counsel guidelines mapped to e-billing rules and review checklists.',
+      },
+      {
+        title: 'E-billing configuration',
+        description:
+          'Rule, workflow, and reporting setup on platforms such as CounselLink, TeamConnect, and Legal Exchange.',
+      },
+      {
+        title: 'Rate and panel strategy',
+        description:
+          'Data-backed preparation for rate negotiations, RFPs, and panel counsel decisions.',
+      },
+      {
+        title: 'AI-assisted review',
+        description:
+          'Your guidelines turned into code checks plus AI judgment calls, scored against your own reviewers\' decisions before anyone relies on it.',
+      },
+    ],
+    proof: [
+      'At AIG, directed review of $500M+ in annual legal bills and raised savings from 3% to over 6%',
+      'Enabled a 50% increase in invoices reviewed without adding headcount',
+      'At EMC Insurance, raised invoice review savings from under 1% to over 4% across 500+ firms and $50M+ in annual spend',
+      'Negotiated more than $250K in rate savings within six months',
+    ],
+    faqs: [
+      {
+        question: 'Do we need a new e-billing system?',
+        answer:
+          'Rarely. Most programs gain more from configuring and enforcing what they already own. A platform change is recommended only when the current one cannot support the program.',
+      },
+      {
+        question: 'Will this damage our law firm relationships?',
+        answer:
+          'Clear guidelines applied consistently usually improve relationships. Firms know the rules up front and appeals drop.',
+      },
+    ],
+  },
+  {
     slug: 'legal-ai-systems',
     icon: 'BrainCircuit',
     title: 'Legal AI Systems: RAG & Fine-Tuned LLMs',
@@ -57,7 +123,7 @@ const services = [
       },
     ],
     proof: [
-      'At SigmaSight, builds production agentic LLM systems for insurance defense litigation',
+      'Built production agentic LLM systems for insurance defense litigation at SigmaSight, processing thousands of defense files',
       'Six years practicing complex litigation, including tobacco and product liability trial teams',
     ],
     faqs: [
@@ -75,71 +141,6 @@ const services = [
         question: 'How do we know it is accurate?',
         answer:
           'Every engagement includes an evaluation set drawn from your own work. You see measured accuracy before launch and after every change.',
-      },
-    ],
-  },
-  {
-    slug: 'legal-spend-optimization',
-    icon: 'Receipt',
-    title: 'Legal Spend & E-Billing Optimization',
-    shortTitle: 'Legal Spend Optimization',
-    summary:
-      'Invoice review, billing guidelines, rate strategy, and e-billing configuration from someone who has run it at scale.',
-    metaDescription:
-      'Legal spend management and e-billing optimization consulting for corporate legal departments and insurers, led by a former AIG Director of Legal Invoice Review.',
-    heroSubheading:
-      'Turn outside counsel spend from a monthly surprise into a managed, measurable program.',
-    overview:
-      'Legal bill review is often treated as a clerical task, but it is one of the few levers a legal department controls every single month. LexiMentis assesses your current program, from billing guidelines and e-billing rules to reviewer workflow and rate structures, then puts practical changes in place and builds the reporting to prove they are working. AI-assisted review is added where it measurably raises savings or reviewer throughput.',
-    problems: [
-      'Invoice review savings are low or unmeasured',
-      'Billing guidelines exist but are not enforced consistently',
-      'Rate negotiations happen without benchmark data',
-      'The e-billing platform is underused or misconfigured',
-    ],
-    deliverables: [
-      {
-        title: 'Program assessment',
-        description:
-          'Baseline of current savings, cycle time, guideline compliance, and reviewer workload.',
-      },
-      {
-        title: 'Billing guidelines',
-        description:
-          'Clear, enforceable outside counsel guidelines mapped to e-billing rules and review checklists.',
-      },
-      {
-        title: 'E-billing configuration',
-        description:
-          'Rule, workflow, and reporting setup on platforms such as CounselLink, TeamConnect, and Legal Exchange.',
-      },
-      {
-        title: 'Rate and panel strategy',
-        description:
-          'Data-backed preparation for rate negotiations, RFPs, and panel counsel decisions.',
-      },
-      {
-        title: 'AI-assisted review',
-        description:
-          'LLM-based flagging of block billing, vague entries, and guideline violations to raise reviewer throughput.',
-      },
-    ],
-    proof: [
-      'At AIG, directed review of $500M+ in annual legal bills and raised savings from 3% to over 6%',
-      'Enabled a 50% increase in invoices reviewed without adding headcount',
-      'At EMC Insurance, raised invoice review savings from under 1% to over 4% across 500+ firms and $50M+ in annual spend',
-      'Negotiated more than $250K in rate savings within six months',
-    ],
-    faqs: [
-      {
-        question: 'Do we need a new e-billing system?',
-        answer:
-          'Rarely. Most programs gain more from configuring and enforcing what they already own. A platform change is recommended only when the current one cannot support the program.',
-      },
-      {
-        question: 'Will this damage our law firm relationships?',
-        answer:
-          'Clear guidelines applied consistently usually improve relationships. Firms know the rules up front and appeals drop.',
       },
     ],
   },
@@ -238,7 +239,7 @@ const services = [
       },
     ],
     proof: [
-      'At SigmaSight, builds production document processing and RAG pipelines for insurance defense litigation',
+      'Built document ingestion and extraction pipelines for messy insurance defense files at SigmaSight',
       'Directed litigation support analysts and large-scale document review in prior roles',
     ],
     faqs: [
@@ -304,6 +305,40 @@ const services = [
         answer:
           'No. It prepares the review; an attorney makes every decision.',
       },
+    ],
+  },
+  {
+    slug: 'ai-setup-small-firms',
+    icon: 'Building2',
+    title: 'AI Setup for Small Law Firms & Insurance Agencies',
+    shortTitle: 'AI Setup for Small Firms',
+    summary:
+      'A fixed-scope setup for Kansas City firms and agencies: Claude or Copilot configured for your office, plus three working automations.',
+    metaDescription:
+      'Done-for-you AI setup for small law firms (2-20 lawyers) and independent insurance agencies in the Kansas City area, from a former litigator who builds production legal AI.',
+    heroSubheading:
+      'Not another AI training. A working setup in 30 days, built around how your office actually runs.',
+    overview:
+      'Free AI training is everywhere; what small offices lack is someone to set it up safely and make it stick. In about 30 days, LexiMentis configures Claude or Microsoft Copilot for your office with sensible data and privilege boundaries, and builds three automations chosen with you, such as intake summaries, first-draft correspondence, or renewal and claims follow-up. A monthly plan keeps them running and adjusts them as your work changes. As a former litigator, L.J. understands confidentiality, privilege, and what ethics rules require before client information goes anywhere.',
+    problems: [
+      'Staff are using AI tools on their own, with no policy on client information',
+      'Intake, correspondence, and follow-up eat hours that should go to clients',
+      'Training sessions came and went, but nothing changed in the daily work',
+      'No one in the office has time to set it up or keep it working',
+    ],
+    deliverables: [
+      { title: 'Office setup', description: 'Claude or Copilot configured for your team, with an AI use policy that covers client confidentiality.' },
+      { title: 'Three automations', description: 'Picked with you from your most repetitive work, built and tested on real examples.' },
+      { title: 'Training on your workflows', description: 'Short sessions on the tools as set up for your office, not generic prompting tips.' },
+      { title: 'Monthly support', description: 'Fixes, adjustments, and new small automations as your work changes.' },
+    ],
+    proof: [
+      'Former litigator: understands privilege, confidentiality, and professional responsibility limits',
+      'Built AI agents over legal guidance and took them through IT, security, and privacy review',
+    ],
+    faqs: [
+      { question: 'Who is this for?', answer: 'Small law firms of roughly 2 to 20 lawyers and independent insurance agencies in the Kansas City area.' },
+      { question: 'Is client information safe?', answer: 'The setup starts with where client information may and may not go, using business plans whose terms exclude training on your data, and a written policy your team can follow.' },
     ],
   },
 ];

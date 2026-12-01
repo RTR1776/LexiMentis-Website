@@ -1,87 +1,58 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useTheme } from '../../context/ThemeContext';
 import Logo from './Logo';
 import services from '../../data/services';
 
 const CONTACT_EMAIL = 'lj.cox@leximentis.com';
 
 const Footer = () => {
-  const { darkMode } = useTheme();
-  const muted = darkMode ? 'text-secondary-300' : 'text-secondary-600';
-  const link = `${muted} transition-colors ${darkMode ? 'hover:text-white' : 'hover:text-primary-600'}`;
-
-  const columns = [
-    {
-      heading: 'Services',
-      links: services.map((s) => ({ name: s.shortTitle, to: `/services/${s.slug}` })),
-    },
-    {
-      heading: 'Showcase',
-      links: [
-        { name: "WC Assistant Demo", to: '/demo' },
-        { name: 'How It Works', to: '/how-it-works' },
-        { name: 'Cost Calculator', to: '/calculator' },
-        { name: 'Case Management', to: '/case-management' },
-      ],
-    },
-  ];
-
+  const link = 'text-ink-2 hover:text-ink';
   return (
-    <footer className={`${darkMode ? 'bg-secondary-800 text-white' : 'bg-white text-secondary-800'} border-t ${darkMode ? 'border-secondary-700' : 'border-neutral-200'}`}>
-      <div className="container-custom py-12">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
-          <div>
-            <div className="mb-4">
-              <Logo size="lg" linkTo={null} />
-            </div>
-            <p className={muted}>
-              Legal AI and legal operations consulting for legal departments, insurers, and claims organizations.
-            </p>
-          </div>
-
-          {columns.map((col) => (
-            <div key={col.heading}>
-              <h4 className="mb-4 text-lg font-semibold">{col.heading}</h4>
-              <ul className="space-y-2">
-                {col.links.map((l) => (
-                  <li key={l.to}>
-                    <Link to={l.to} className={link}>{l.name}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-
-          <div>
-            <h4 className="mb-4 text-lg font-semibold">Contact</h4>
-            <ul className="space-y-2">
-              <li>
-                <a href={`mailto:${CONTACT_EMAIL}`} className={link}>{CONTACT_EMAIL}</a>
-              </li>
-              <li>
-                <a href="tel:+19135236061" className={link}>(913) 523-6061</a>
-              </li>
-              <li className={muted}>Olathe, Kansas</li>
-              <li>
-                <Link to="/about" className={link}>About L.J. Cox</Link>
-              </li>
-              <li>
-                <Link to="/book" className="btn btn-primary mt-4 inline-block">Book a Consultation</Link>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div className={`mt-8 border-t pt-8 ${darkMode ? 'border-secondary-700' : 'border-neutral-200'}`}>
-          <p className={`mb-3 text-sm ${darkMode ? 'text-secondary-400' : 'text-secondary-500'}`}>
-            LexiMentis LLC provides technology and operations consulting. It is not a law firm and does not provide legal
-            advice or legal representation.
-          </p>
-          <p className={`text-sm ${darkMode ? 'text-secondary-400' : 'text-secondary-500'}`}>
-            © {new Date().getFullYear()} LexiMentis LLC. All rights reserved.
+    <footer className="border-t border-rule bg-paper">
+      <div className="wrap grid grid-cols-1 gap-10 py-14 md:grid-cols-12">
+        <div className="md:col-span-4">
+          <Logo className="h-6 w-auto" linkTo={null} />
+          <p className="mt-4 max-w-xs text-ink-2">
+            Legal bill review and legal AI systems, from a former litigator and carrier bill auditor in Olathe, Kansas.
           </p>
         </div>
+
+        <div className="md:col-span-3">
+          <h2 className="mb-3 font-sans text-sm font-semibold text-ink">Services</h2>
+          <ul className="space-y-2">
+            {services.map((s) => (
+              <li key={s.slug}>
+                <Link to={`/services/${s.slug}`} className={link}>{s.shortTitle}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="md:col-span-2">
+          <h2 className="mb-3 font-sans text-sm font-semibold text-ink">See the work</h2>
+          <ul className="space-y-2">
+            <li><Link to="/bill-review" className={link}>Bill review demo</Link></li>
+            <li><Link to="/bill-review?tab=yours" className={link}>Check your own invoice</Link></li>
+            <li><Link to="/about" className={link}>About L.J. Cox</Link></li>
+          </ul>
+        </div>
+
+        <div className="md:col-span-3">
+          <h2 className="mb-3 font-sans text-sm font-semibold text-ink">Contact</h2>
+          <ul className="space-y-2">
+            <li><a href={`mailto:${CONTACT_EMAIL}`} className={link}>{CONTACT_EMAIL}</a></li>
+            <li><a href="tel:+19135236061" className={link}>(913) 523-6061</a></li>
+            <li><Link to="/book" className="link-ink">Book a call</Link></li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="wrap border-t border-rule py-6 text-sm text-muted">
+        <p className="max-w-3xl">
+          LexiMentis LLC provides technology and operations consulting. It is not a law firm and does not provide legal advice
+          or legal representation. Sample invoices, carriers, firms, and people in the demos are fictional.
+        </p>
+        <p className="mt-2">© {new Date().getFullYear()} LexiMentis LLC</p>
       </div>
     </footer>
   );

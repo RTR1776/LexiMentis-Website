@@ -1,4 +1,4 @@
-# Booking & staging setup
+# Site setup: booking, bill review demo, staging
 
 The `/book` page is a custom scheduler. It reads free/busy times from your
 Google Calendar and, when someone books, creates the event on your calendar
@@ -76,3 +76,41 @@ add a Vercel Firewall rate-limit rule on `/api/book`.
 
 `npm start` serves the site only; the `/api` functions need `vercel dev`
 (`npm i -g vercel`, then `vercel dev`). Without Google keys it runs in demo mode.
+
+## Bill review demo (`/bill-review`)
+
+The demo runs the same pipeline as `~/Bill Review/prebill-review/agent.py`,
+ported to JavaScript in `src/billreview/`:
+
+- **Code checks** (`engine.mjs`) run in the visitor's browser: rates, math,
+  0.1-hour increments, daily caps, travel, research hours, UTBMS codes,
+  duplicates, and the injection screen. Verified to match `agent.py` exactly
+  on the Kestrel and Bellwether invoices (`npm run test:billreview`).
+- **Judgment calls** come from Claude through `api/review.mjs`. It only ever
+  reviews the built-in sample invoices, refuses extra query parameters (so the
+  cache can't be bypassed), and caches each result at Vercel's edge for a week.
+  Expect a few cents per invoice per week.
+
+To turn on the AI step, add `ANTHROPIC_API_KEY` to the Vercel project
+(Production, and Preview if you want it on staging). Optional:
+`BILL_REVIEW_MODEL` (default `claude-sonnet-5-5`). Without the key the demo
+shows the code checks and offers the answer key instead.
+
+To make the demo open instantly with a real run, record one locally and
+commit it:
+
+```bash
+ANTHROPIC_API_KEY=sk-ant-... node scripts/record-review.mjs
+```
+
+That writes `src/billreview/recorded.mjs`. Visitors can still press "Run it
+again live".
+
+Sample data lives in `billreview-data/` (CSVs, guidelines, answer keys).
+After editing it, run `python3 billreview-data/generate.py` to rebuild
+`src/billreview/samples.mjs`, then `npm run test:billreview`. The Delgado
+(insurance defense) answer key was labeled by Claude when the invoice was
+written; review it before quoting scores.
+
+"Try your own invoice" parses LEDES 1998B and CSV files entirely in the
+browser. Nothing is uploaded.

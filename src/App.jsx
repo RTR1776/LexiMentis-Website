@@ -1,18 +1,20 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 import Layout from './components/layout/Layout';
 import LexiMentisLanding from './components/landing/leximentis-landing';
 import ServicesPage from './pages/ServicesPage';
 import ServiceDetailPage from './pages/ServiceDetailPage';
-import HowItWorksPage from './pages/HowItWorks';
-import DemoPage from './pages/AIDemo';
 import BookingPage from './pages/BookingCalendar';
-import CalculatorPage from './pages/CostSavingsCalculator';
 import AboutPage from './pages/AboutPage';
-import CaseManagementDashboard from './pages/CaseManagementDashboard';
 import NotFoundPage from './pages/NotFoundPage';
 import { ThemeProvider } from './context/ThemeContext';
+
+const BillReviewDemo = lazy(() => import('./pages/BillReviewDemo'));
+const HowItWorksPage = lazy(() => import('./pages/HowItWorks'));
+const DemoPage = lazy(() => import('./pages/AIDemo'));
+const CalculatorPage = lazy(() => import('./pages/CostSavingsCalculator'));
+const CaseManagementDashboard = lazy(() => import('./pages/CaseManagementDashboard'));
 
 // Single-page apps keep the previous scroll position on navigation; reset it.
 const ScrollToTop = () => {
@@ -29,9 +31,11 @@ function App() {
       <div className="App">
         <Router>
           <ScrollToTop />
+          <Suspense fallback={<div className="min-h-screen bg-paper" aria-busy="true" />}>
           <Routes>
             <Route path="/" element={<Layout />}>
               <Route index element={<LexiMentisLanding />} />
+              <Route path="bill-review" element={<BillReviewDemo />} />
               <Route path="services" element={<ServicesPage />} />
               <Route path="services/:slug" element={<ServiceDetailPage />} />
               <Route path="about" element={<AboutPage />} />
@@ -44,6 +48,7 @@ function App() {
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>
+          </Suspense>
           <Analytics />
         </Router>
       </div>

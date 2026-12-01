@@ -4,6 +4,17 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        paper: 'rgb(var(--paper) / <alpha-value>)',
+        panel: 'rgb(var(--panel) / <alpha-value>)',
+        rule: 'rgb(var(--rule) / <alpha-value>)',
+        ink: { DEFAULT: 'rgb(var(--ink) / <alpha-value>)', 2: 'rgb(var(--ink-2) / <alpha-value>)' },
+        muted: 'rgb(var(--muted) / <alpha-value>)',
+        pen: { DEFAULT: 'rgb(var(--pen) / <alpha-value>)', soft: 'rgb(var(--pen-soft) / <alpha-value>)' },
+        ledger: { DEFAULT: 'rgb(var(--ledger) / <alpha-value>)', soft: 'rgb(var(--ledger-soft) / <alpha-value>)' },
+        band: 'rgb(var(--band) / <alpha-value>)',
+        ai: { DEFAULT: 'rgb(var(--ai) / <alpha-value>)', soft: 'rgb(var(--ai-soft) / <alpha-value>)' },
+        code: { DEFAULT: 'rgb(var(--code) / <alpha-value>)', soft: 'rgb(var(--code-soft) / <alpha-value>)' },
+        caution: { DEFAULT: 'rgb(var(--caution) / <alpha-value>)', soft: 'rgb(var(--caution-soft) / <alpha-value>)' },
         primary: {
           50: '#FFE6E6',
           100: '#FFCCCC',
@@ -54,10 +65,12 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        serif: ['Merriweather', 'serif'],
+        sans: ['"Public Sans"', 'system-ui', 'sans-serif'],
+        serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
     },
   },
   plugins: [],
+  future: { hoverOnlyWhenSupported: true },
 };

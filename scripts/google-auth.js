@@ -7,7 +7,7 @@
  *
  * It opens Google's consent screen, catches the redirect on 127.0.0.1, and
  * prints the refresh token to paste into Vercel as GOOGLE_REFRESH_TOKEN.
- * Nothing is written to disk. See BOOKING-SETUP.md for the full steps.
+ * Nothing is written to disk. See SETUP.md for the full steps.
  */
 const http = require('http');
 const { execFile } = require('child_process');
@@ -15,7 +15,7 @@ const { execFile } = require('child_process');
 const clientId = process.env.GOOGLE_CLIENT_ID;
 const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
 if (!clientId || !clientSecret) {
-  console.error('Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET first (see BOOKING-SETUP.md).');
+  console.error('Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET first (see SETUP.md).');
   process.exit(1);
 }
 
