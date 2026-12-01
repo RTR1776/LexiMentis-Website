@@ -149,6 +149,7 @@ const services = [
     icon: 'BarChart3',
     title: 'Legal Operations Analytics & Reporting',
     shortTitle: 'Legal Ops Analytics',
+    demo: '/analytics',
     summary:
       'Dashboards and automated reporting that show where legal dollars and hours actually go.',
     metaDescription:
