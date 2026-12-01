@@ -2,8 +2,8 @@
  * LexiMentis consulting services.
  *
  * Content rules (keep these when editing):
- * - "proof" entries are results from L.J.'s prior roles, taken from his resume.
- *   They are labeled as such on the page. Do not present them as LexiMentis
+ * - "proof" entries are results from L.J.'s current (SigmaSight) and prior roles,
+ *   taken from his resume and stated by him. They are labeled as such on the page. Do not present them as LexiMentis
  *   client case studies.
  * - Add real client case studies only with the client's written permission.
  * - LexiMentis is not a law firm; no copy should imply legal representation.
@@ -57,7 +57,7 @@ const services = [
       },
     ],
     proof: [
-      'Builds production LLM and RAG pipelines for insurance defense litigation workflows',
+      'At SigmaSight, builds production agentic LLM systems for insurance defense litigation',
       'Six years practicing complex litigation, including tobacco and product liability trial teams',
     ],
     faqs: [
@@ -238,7 +238,7 @@ const services = [
       },
     ],
     proof: [
-      'Builds document processing and RAG pipelines for insurance defense litigation',
+      'At SigmaSight, builds production document processing and RAG pipelines for insurance defense litigation',
       'Directed litigation support analysts and large-scale document review in prior roles',
     ],
     faqs: [

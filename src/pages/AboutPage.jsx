@@ -92,7 +92,7 @@ const AboutPage = () => {
                     With over 20 years of experience in legal operations and technology, I've dedicated my career to transforming how legal work gets done. My journey has taken me from practicing law at prestigious firms like Shook Hardy & Bacon to overseeing $500M+ in legal spend as Director of Legal Invoice Review at AIG.
                   </p>
                   <p>
-                    Throughout my career, I've consistently identified opportunities to optimize legal processes, reduce costs, and improve outcomes. Now I combine that legal and operational experience with hands-on AI engineering, building retrieval-augmented and fine-tuned LLM systems and helping legal departments and insurers get measurable value from them.
+                    Throughout my career, I've consistently identified opportunities to optimize legal processes, reduce costs, and improve outcomes. Today I'm Principal Legal AI Engineer at SigmaSight, where I build production agentic LLM systems for insurance defense litigation. Through LexiMentis, I take on a limited number of consulting engagements helping legal departments, insurers, and claims organizations get measurable value from AI and from their legal operations.
                   </p>
                   <p>
                     My unique background bridges the gap between legal strategy and technology implementation. I understand firsthand the challenges that law firms, insurance companies, and businesses face in managing litigation, claims, and legal spend efficiently while maintaining quality and compliance.
@@ -279,10 +279,10 @@ const AboutPage = () => {
               {/* 2024 - Present */}
               <div className="flex flex-col lg:flex-row items-center">
                 <div className="lg:w-1/2 lg:pr-16 text-right hidden lg:block">
-                  <h3 className="text-xl font-bold text-secondary-800 dark:text-white">Legal Operations & AI Consultant</h3>
-                  <p className="text-accent-800 dark:text-accent-400 font-medium">LexiMentis</p>
+                  <h3 className="text-xl font-bold text-secondary-800 dark:text-white">Principal Legal AI Engineer</h3>
+                  <p className="text-accent-800 dark:text-accent-400 font-medium">SigmaSight · consulting through LexiMentis</p>
                   <p className="text-secondary-600 dark:text-neutral-300 mt-2">
-                    Designing AI-driven workflows and implementing RAG pipelines for specialized legal tasks.
+                    Building production agentic LLM systems for insurance defense litigation.
                   </p>
                 </div>
                 
@@ -291,10 +291,10 @@ const AboutPage = () => {
                 </div>
                 
                 <div className="lg:w-1/2 lg:pl-16 block lg:hidden mt-4 lg:mt-0">
-                  <h3 className="text-xl font-bold text-secondary-800 dark:text-white">Legal Operations & AI Consultant</h3>
-                  <p className="text-accent-800 dark:text-accent-400 font-medium">LexiMentis</p>
+                  <h3 className="text-xl font-bold text-secondary-800 dark:text-white">Principal Legal AI Engineer</h3>
+                  <p className="text-accent-800 dark:text-accent-400 font-medium">SigmaSight · consulting through LexiMentis</p>
                   <p className="text-secondary-600 dark:text-neutral-300 mt-2">
-                    Designing AI-driven workflows and implementing RAG pipelines for specialized legal tasks.
+                    Building production agentic LLM systems for insurance defense litigation.
                   </p>
                 </div>
               </div>

@@ -55,15 +55,6 @@ export const getDefaultJurisdiction = () => {
 };
 
 /**
- * Get Calendly booking URL
- * 
- * @returns {string} The Calendly booking URL
- */
-export const getCalendlyUrl = () => {
-  return getEnv('REACT_APP_CALENDLY_URL', 'https://calendly.com/lj-cox-leximentis/30min');
-};
-
-/**
  * Check if we're in development mode
  * 
  * @returns {boolean} True if in development mode

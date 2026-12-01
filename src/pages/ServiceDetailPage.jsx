@@ -108,7 +108,7 @@ const ServiceDetailPage = () => {
         <section className="bg-accent-800 py-16 text-white">
           <div className="mx-auto max-w-5xl px-6">
             <h2 className="mb-2 text-2xl font-bold">Relevant track record</h2>
-            <p className="mb-8 text-accent-100">Results from L.J. Cox's prior roles.</p>
+            <p className="mb-8 text-accent-100">From L.J. Cox's current and prior roles.</p>
             <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {service.proof.map((p) => (
                 <li key={p} className="rounded-lg bg-white/10 p-4">{p}</li>
