@@ -8,12 +8,8 @@ import {
   ChevronRight, 
   FileText, 
   Calendar, 
-  Clock,
-  CheckCircle,
   Calculator
 } from 'lucide-react';
-import Header from '../components/layout/Header';
-import Footer from '../components/layout/Footer';
 import SEO from '../components/SEO';
 
 const CaseManagementPage = () => {
@@ -124,6 +120,7 @@ const CaseManagementPage = () => {
   ];
 
   // Client data
+  // eslint-disable-next-line no-unused-vars -- sample data kept for future views
   const allClients = [
     {
       id: "CLI-2025-001",
@@ -268,6 +265,7 @@ const CaseManagementPage = () => {
   ];
 
   // Document data
+  // eslint-disable-next-line no-unused-vars -- sample data kept for future views
   const allDocuments = [
     {
       id: "DOC-2025-001",
@@ -392,6 +390,7 @@ const CaseManagementPage = () => {
   ];
 
   // Calendar events data
+  // eslint-disable-next-line no-unused-vars -- sample data kept for future views
   const allEvents = [
     {
       id: "EVT-2025-001",
@@ -1084,7 +1083,6 @@ const CaseManagementPage = () => {
         schema={schema}
       />
       
-      <Header scrolled={scrolled} />
       <div className={`${darkMode ? 'bg-secondary-900' : 'bg-neutral-50'} min-h-screen pt-16 flex-grow`}>
         <Navigation />
         <div className="ml-64 p-6">

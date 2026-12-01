@@ -1,318 +1,188 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Calendar, Clock, ArrowRight, Check, CalendarDays } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { track } from '@vercel/analytics';
+import { CalendarDays, CheckCircle2, ExternalLink, Mail } from 'lucide-react';
+import SEO from '../components/SEO';
 import { getCalendlyUrl } from '../utils/env';
+import { getServiceBySlug } from '../data/services';
+
+const CALENDLY_SCRIPT = 'https://assets.calendly.com/assets/external/widget.js';
+const CONTACT_EMAIL = 'lj.cox@leximentis.com';
+
+// Load the Calendly widget script once per page session and reuse it on later visits.
+let calendlyScriptPromise = null;
+const loadCalendly = () => {
+  if (window.Calendly) return Promise.resolve(window.Calendly);
+  if (calendlyScriptPromise) return calendlyScriptPromise;
+
+  calendlyScriptPromise = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = CALENDLY_SCRIPT;
+    script.async = true;
+    script.onload = () => (window.Calendly ? resolve(window.Calendly) : reject(new Error('Calendly unavailable')));
+    script.onerror = () => {
+      calendlyScriptPromise = null; // allow a retry on the next visit
+      script.remove();
+      reject(new Error('Calendly script failed to load'));
+    };
+    document.body.appendChild(script);
+  });
+  return calendlyScriptPromise;
+};
+
+const isCalendlyEvent = (e) =>
+  e.origin === 'https://calendly.com' && typeof e.data?.event === 'string' && e.data.event.startsWith('calendly.');
+
+const expectations = [
+  'A free 30-minute video call, no obligation',
+  'We talk through your current workflow, data, and the problem you want solved',
+  'You leave with a candid view of whether AI or process changes will pay off, and what a first phase could look like',
+];
 
 const BookingCalendar = () => {
-  const [contactInfo, setContactInfo] = useState({ name: '', email: '', company: '', message: '' });
-  const [apiError, setApiError] = useState(null);
-  const [calendlyLoaded, setCalendlyLoaded] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-  const calendlyRef = useRef(null);
+  const [searchParams] = useSearchParams();
+  const service = getServiceBySlug(searchParams.get('service') || '');
+  const containerRef = useRef(null);
+  const [status, setStatus] = useState('loading'); // loading | ready | error | scheduled
   const calendlyUrl = getCalendlyUrl();
 
-  // Load Calendly script
   useEffect(() => {
-    // Remove any existing Calendly scripts to prevent duplicates
-    const existingScript = document.querySelector('script[src*="calendly.com"]');
-    if (existingScript) {
-      existingScript.remove();
-    }
-    
-    const script = document.createElement('script');
-    script.src = "https://assets.calendly.com/assets/external/widget.js";
-    script.async = true;
-    
-    script.onload = () => {
-      console.log("Calendly script loaded successfully");
-      setCalendlyLoaded(true);
-      setIsLoading(false);
-      
-      // We'll initialize the widget in a separate useEffect to handle contactInfo changes
-    };
-    
-    script.onerror = () => {
-      console.error("Failed to load Calendly script");
-      setApiError("Failed to load booking system. Please try again later.");
-      setIsLoading(false);
-    };
-    
-    document.body.appendChild(script);
-    return () => { 
-      if (document.body.contains(script)) {
-        document.body.removeChild(script);
-      }
-    };
-  }, []);
+    let cancelled = false;
 
-  // Initialize or re-initialize Calendly when contactInfo changes
-  useEffect(() => {
-    if (!calendlyLoaded || !calendlyRef.current || !window.Calendly) return;
-    
-    try {
-      // Clear the existing widget first
-      while (calendlyRef.current.firstChild) {
-        calendlyRef.current.removeChild(calendlyRef.current.firstChild);
-      }
-      
-      window.Calendly.initInlineWidget({
-        url: calendlyUrl,
-        parentElement: calendlyRef.current,
-        prefill: {
-          name: contactInfo.name,
-          email: contactInfo.email,
-          customAnswers: {
-            // Make sure these match your actual Calendly custom questions
-            a1: contactInfo.company,
-            a2: contactInfo.message
-          }
-        },
-        // Add Calendly hooks to debug any issues
-        callbacks: {
-          ready: () => {
-            console.log("Calendly widget is ready");
-          },
-          eventScheduled: (event) => {
-            console.log("Booking was scheduled", event);
-            // Log the email that should receive notifications
-            console.log("Notification should be sent to:", contactInfo.email || "default Calendly email");
-          }
-        }
-      });
-    } catch (error) {
-      console.error("Error initializing inline widget:", error);
-      setApiError("Failed to load the calendar. Please try again later.");
-    }
-  }, [calendlyLoaded, contactInfo, calendlyUrl]);
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setContactInfo(prev => ({ ...prev, [name]: value }));
-  };
-
-  // Function to open Calendly widget with improved configuration
-  const openCalendlyWidget = () => {
-    if (typeof window !== 'undefined' && window.Calendly) {
-      try {
-        window.Calendly.initPopupWidget({
-          url: calendlyUrl,
-          prefill: {
-            name: contactInfo.name,
-            email: contactInfo.email,
-            // Make sure these match your actual Calendly custom field keys
-            customAnswers: {
-              a1: contactInfo.company || 'Not provided',
-              a2: contactInfo.message || 'No specific questions'
-            }
-          },
+    loadCalendly()
+      .then((Calendly) => {
+        if (cancelled || !containerRef.current) return;
+        containerRef.current.innerHTML = ''; // guard against double init (React StrictMode)
+        Calendly.initInlineWidget({
+          url: `${calendlyUrl}?hide_gdpr_banner=1`,
+          parentElement: containerRef.current,
           utm: {
-            utmSource: 'Website',
-            utmMedium: 'Direct',
-            utmCampaign: 'Booking'
-          }
+            utmSource: 'leximentis.com',
+            utmMedium: 'website',
+            utmCampaign: 'consultation',
+            utmContent: service?.slug || 'general',
+          },
         });
-        console.log("Calendly widget initialized with data:", {
-          name: contactInfo.name,
-          email: contactInfo.email,
-          company: contactInfo.company,
-          message: contactInfo.message
-        });
-      } catch (error) {
-        console.error("Error initializing Calendly widget:", error);
-        setApiError("There was an error opening the booking system. Please try refreshing the page.");
-      }
-    } else {
-      console.error("Calendly widget not loaded");
-      setApiError("Loading booking system. Please wait a moment...");
-      setIsLoading(true);
-      
-      // If script failed to load in useEffect, try again here
-      const script = document.createElement('script');
-      script.src = "https://assets.calendly.com/assets/external/widget.js";
-      script.async = true;
-      
-      script.onload = () => {
-        console.log("Calendly script loaded on demand");
-        setCalendlyLoaded(true);
-        setIsLoading(false);
-        setTimeout(() => {
-          // Try opening again after script loads
-          if (window.Calendly) {
-            window.Calendly.initPopupWidget({
-              url: calendlyUrl,
-              prefill: {
-                name: contactInfo.name,
-                email: contactInfo.email,
-                customAnswers: {
-                  a1: contactInfo.company || '',
-                  a2: contactInfo.message || ''
-                }
-              }
-            });
-          }
-        }, 1000);
-      };
-      
-      document.body.appendChild(script);
-    }
-  };
+      })
+      .catch(() => !cancelled && setStatus('error'));
 
-  // Updated to use the ref instead of rendering a div with data-url
-  const renderCalendlyInline = () => {
-    if (isLoading) {
-      return (
-        <div className="flex justify-center items-center h-64">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-          <p className="ml-3 text-blue-600">Loading calendar...</p>
-        </div>
-      );
-    }
-    
-    if (apiError) {
-      return (
-        <div className="flex flex-col justify-center items-center h-64">
-          <p className="text-red-600 mb-3">{apiError}</p>
-          <button
-            onClick={() => window.location.reload()}
-            className="px-4 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700"
-          >
-            Reload Page
-          </button>
-        </div>
-      );
-    }
-    
-    return <div ref={calendlyRef} style={{ minWidth: '320px', height: '700px' }} />;
-  };
+    const onMessage = (e) => {
+      if (!isCalendlyEvent(e)) return;
+      if (e.data.event === 'calendly.event_type_viewed') setStatus((s) => (s === 'loading' ? 'ready' : s));
+      if (e.data.event === 'calendly.event_scheduled') {
+        setStatus('scheduled');
+        try {
+          track('consultation_booked', { service: service?.slug || 'general' });
+        } catch (_) {
+          /* analytics is best-effort */
+        }
+      }
+    };
+    window.addEventListener('message', onMessage);
+
+    // If the widget never reports in, show the fallback rather than a spinner forever.
+    const timeout = setTimeout(() => !cancelled && setStatus((s) => (s === 'loading' ? 'error' : s)), 15000);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timeout);
+      window.removeEventListener('message', onMessage);
+    };
+  }, [calendlyUrl, service?.slug]);
 
   return (
-    <div className="bg-white dark:bg-gray-900 min-h-screen">
-      {/* Hero Section with gradient background like other pages */}
-      <div className="bg-gradient-to-br from-accent-800 to-accent-900 dark:from-accent-800 dark:to-secondary-900 text-white py-20">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <div className="text-center">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">Book a Demo Call</h2>
-            <p className="text-xl text-accent-100 mb-8 max-w-2xl mx-auto">
-              Schedule a personalized demo to see how our AI Workers Comp Assistant can transform your practice and reduce administrative burden.
-            </p>
-          </div>
-        </div>
-      </div>
+    <div className="min-h-screen bg-neutral-50 dark:bg-secondary-900">
+      <SEO
+        title="Book a Consultation"
+        description="Schedule a free 30-minute consultation with L.J. Cox about legal AI, legal spend, or legal operations analytics."
+        canonical="/book"
+      />
 
-      <div className="container mx-auto px-4 max-w-4xl py-12">
-        {/* Button moved down with more margin for better spacing */}
-        <div className="text-center mb-16">
-          <button
-            onClick={openCalendlyWidget}
-            className="px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition duration-200 inline-flex items-center"
-            disabled={isLoading}
-          >
-            <CalendarDays className="mr-2 h-5 w-5" />
-            {!isLoading ? "Schedule Your Demo Call" : "Loading Scheduler..."}
-            {isLoading && <span className="ml-2 animate-pulse">&bull;&bull;&bull;</span>}
-          </button>
+      <section className="bg-gradient-to-br from-accent-800 to-accent-900 pb-14 pt-32 text-white dark:to-secondary-900">
+        <div className="mx-auto max-w-4xl px-6 text-center">
+          <h1 className="mb-4 text-4xl font-bold md:text-5xl">Book a Free Consultation</h1>
+          <p className="mx-auto max-w-2xl text-xl text-accent-100">
+            {service
+              ? `Let's talk about ${service.shortTitle} for your organization.`
+              : 'Thirty minutes to talk through your legal operations or AI challenge and whether there is a practical fix.'}
+          </p>
         </div>
-        
-        <div className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200 max-w-3xl mx-auto">
-          {/* Display API errors at the top level */}
-          {apiError && !isLoading && (
-            <div className="bg-red-50 border-l-4 border-red-400 p-4 m-4">
-              <div className="flex">
-                <div>
-                  <p className="text-red-700">{apiError}</p>
+      </section>
+
+      <section className="py-12">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-6 lg:grid-cols-3">
+          {/* What to expect */}
+          <aside className="order-2 lg:order-1 lg:col-span-1">
+            <div className="rounded-xl border border-neutral-200 bg-white p-6 dark:border-secondary-700 dark:bg-secondary-800">
+              <h2 className="mb-4 text-xl font-bold text-secondary-900 dark:text-white">What to expect</h2>
+              <ul className="mb-6 space-y-3">
+                {expectations.map((item) => (
+                  <li key={item} className="flex text-secondary-700 dark:text-neutral-300">
+                    <CheckCircle2 className="mr-2 mt-0.5 h-5 w-5 flex-shrink-0 text-primary-500" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <h3 className="mb-2 font-semibold text-secondary-900 dark:text-white">Helpful to have ready</h3>
+              <p className="mb-6 text-secondary-600 dark:text-neutral-400">
+                A rough sense of document or invoice volumes, the systems you use today, and what success would look like.
+                Please don't send confidential client information before we've agreed how it will be handled.
+              </p>
+              <p className="text-sm text-secondary-600 dark:text-neutral-400">
+                Prefer email?{' '}
+                <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-primary-600 hover:underline dark:text-primary-400">
+                  {CONTACT_EMAIL}
+                </a>
+              </p>
+            </div>
+          </aside>
+
+          {/* Scheduler */}
+          <div className="order-1 lg:order-2 lg:col-span-2">
+            <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm dark:border-secondary-700">
+              {status === 'scheduled' ? (
+                <div className="flex flex-col items-center px-6 py-16 text-center">
+                  <CheckCircle2 className="mb-4 h-14 w-14 text-green-600" aria-hidden="true" />
+                  <h2 className="mb-2 text-2xl font-bold text-secondary-900">You're booked</h2>
+                  <p className="mb-8 max-w-md text-secondary-600">
+                    A calendar invitation with the meeting link is on its way to your inbox. Looking forward to the conversation.
+                  </p>
+                  <Link to="/services" className="btn btn-primary">Browse services</Link>
                 </div>
+              ) : status === 'error' ? (
+                <div className="flex flex-col items-center px-6 py-16 text-center">
+                  <CalendarDays className="mb-4 h-12 w-12 text-accent-600" aria-hidden="true" />
+                  <h2 className="mb-2 text-xl font-bold text-secondary-900">The scheduler didn't load here</h2>
+                  <p className="mb-6 max-w-md text-secondary-600">
+                    This is usually a browser extension or privacy setting blocking Calendly. You can book directly instead.
+                  </p>
+                  <div className="flex flex-wrap justify-center gap-3">
+                    <a href={calendlyUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary inline-flex items-center">
+                      Open scheduler
+                      <ExternalLink className="ml-2 h-4 w-4" aria-hidden="true" />
+                    </a>
+                    <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn-secondary inline-flex items-center">
+                      <Mail className="mr-2 h-4 w-4" aria-hidden="true" />
+                      Email instead
+                    </a>
+                  </div>
+                </div>
+              ) : null}
+
+              {/* The widget container stays mounted so Calendly can render into it */}
+              <div className={status === 'scheduled' || status === 'error' ? 'hidden' : 'relative'}>
+                {status === 'loading' && (
+                  <div className="absolute inset-0 flex items-center justify-center bg-white" aria-live="polite">
+                    <div className="h-10 w-10 animate-spin rounded-full border-2 border-primary-500 border-t-transparent" />
+                    <span className="ml-3 text-secondary-600">Loading available times…</span>
+                  </div>
+                )}
+                <div ref={containerRef} className="h-[720px] min-w-[320px]" />
               </div>
             </div>
-          )}
-          
-          <div className="px-6 py-4 border-b border-gray-200">
-            <h3 className="text-lg font-semibold">Select a time that works for you</h3>
-          </div>
-          
-          {/* Calendly inline widget using ref */}
-          <div className="p-0">
-            {renderCalendlyInline()}
-          </div>
-          
-          {/* Optional contact info collection */}
-          <div className="p-6 border-t border-gray-200">
-            <h4 className="text-md font-medium mb-4">Your information (optional)</h4>
-            <p className="text-sm text-gray-600 mb-4">
-              You can provide your information here before scheduling, or fill it in during the Calendly booking process.
-            </p>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
-                  Full Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={contactInfo.name}
-                  onChange={handleInputChange}
-                  className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                  placeholder="Your name"
-                />
-              </div>
-              
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={contactInfo.email}
-                  onChange={handleInputChange}
-                  className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                  placeholder="you@example.com"
-                />
-              </div>
-              
-              <div>
-                <label htmlFor="company" className="block text-sm font-medium text-gray-700 mb-1">
-                  Organization
-                </label>
-                <input
-                  type="text"
-                  id="company"
-                  name="company"
-                  value={contactInfo.company}
-                  onChange={handleInputChange}
-                  className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                  placeholder="Your company"
-                />
-              </div>
-              
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
-                  Message
-                </label>
-                <input
-                  type="text"
-                  id="message"
-                  name="message"
-                  value={contactInfo.message}
-                  onChange={handleInputChange}
-                  className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                  placeholder="Any specific questions?"
-                />
-              </div>
-            </div>
-            
-            <button
-              onClick={openCalendlyWidget}
-              className="mt-6 w-full px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition duration-200 inline-flex items-center justify-center"
-              disabled={isLoading}
-            >
-              <CalendarDays className="mr-2 h-5 w-5" />
-              Schedule with Your Information
-            </button>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 };

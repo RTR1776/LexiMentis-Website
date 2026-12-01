@@ -29,7 +29,7 @@ const HowItWorks = () => {
       />
       
       {/* Hero Section with Gradient Background */}
-      <div className="bg-gradient-to-br from-accent-800 to-accent-900 dark:from-accent-800 dark:to-secondary-900 text-white py-20">
+      <div className="bg-gradient-to-br from-accent-800 to-accent-900 dark:from-accent-800 dark:to-secondary-900 text-white pt-32 pb-20">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-6">

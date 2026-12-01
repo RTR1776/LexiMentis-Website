@@ -11,11 +11,9 @@ const Header = ({ scrolled }) => {
   
   const navItems = [
     { name: 'Home', path: '/' },
-    { name: 'How It Works', path: '/how-it-works' },
-    { name: 'Demo', path: '/demo' },
-    { name: 'Cost Calculator', path: '/calculator' },
+    { name: 'Services', path: '/services' },
     { name: 'About', path: '/about' },
-    { name: 'Case Management', path: '/case-management' },
+    { name: 'Demo', path: '/demo' },
   ];
 
   return (
@@ -26,8 +24,8 @@ const Header = ({ scrolled }) => {
             ? 'bg-secondary-800 shadow-md shadow-secondary-900/20 py-2' 
             : 'bg-white shadow-md py-2'
           : darkMode 
-            ? 'bg-transparent py-4' 
-            : 'bg-transparent py-4'
+            ? 'bg-secondary-800/95 backdrop-blur py-4' 
+            : 'bg-white/95 backdrop-blur py-4'
       }`}
     >
       <div className="container-custom flex items-center justify-between">
@@ -69,7 +67,7 @@ const Header = ({ scrolled }) => {
           </button>
 
           <Link to="/book" className={`btn ${darkMode ? 'bg-primary-500 hover:bg-primary-600 text-white' : 'btn-primary'}`}>
-            Book a Demo
+            Book a Consultation
           </Link>
         </div>
         
@@ -91,6 +89,8 @@ const Header = ({ scrolled }) => {
             type="button"
             className={darkMode ? "text-white" : "text-secondary-800"}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? (
               <XMarkIcon className="h-6 w-6" />
@@ -135,7 +135,7 @@ const Header = ({ scrolled }) => {
               }`}
               onClick={() => setMobileMenuOpen(false)}
             >
-              Book a Demo
+              Book a Consultation
             </Link>
           </div>
         </div>

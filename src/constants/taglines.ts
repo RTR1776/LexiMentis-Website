@@ -1,5 +1,5 @@
-// Main application tagline
-export const TAGLINE = "The All-in-One AI Platform for Workers' Compensation Attorneys";
+// Main site tagline
+export const TAGLINE = 'Legal AI and Legal Operations, Built by Someone Who Has Done the Work';
 
-// You can also define alternative taglines if needed for different contexts
-export const SHORT_TAGLINE = "AI for Workers' Compensation Attorneys";
+// Shorter variant for tight spaces
+export const SHORT_TAGLINE = 'Legal AI & Legal Operations Consulting';

@@ -44,7 +44,8 @@
   }
 }
 
-.dark a {
+/* Only unstyled links; styled links/buttons set their own color */
+.dark a:not([class]) {
   color: #F0F0F0;
 }
 

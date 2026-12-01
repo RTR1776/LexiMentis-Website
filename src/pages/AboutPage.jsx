@@ -10,7 +10,7 @@ const AboutPage = () => {
     "@context": "https://schema.org",
     "@type": "AboutPage",
     "name": "About LexiMentis",
-    "description": "Learn about LexiMentis, an AI-powered workers' compensation solution backed by 20+ years of legal expertise.",
+    "description": "Learn about LexiMentis LLC and founder L.J. Cox: 20+ years across litigation, legal operations, and legal AI engineering.",
     "url": "https://www.leximentis.com/about",
     "mainEntity": {
       "@type": "Person",
@@ -23,21 +23,21 @@ const AboutPage = () => {
   return (
     <div className="bg-neutral-50 dark:bg-secondary-900 min-h-screen">
       <SEO 
-        title="About | 20+ Years of Legal Expertise" 
-        description="Meet the founder of LexiMentis with over 20 years of legal operations experience, specializing in workers' compensation law in Kansas and Missouri."
-        keywords="legal operations expert, workers compensation expert, Kansas workers comp, Missouri workers comp, legal AI consultant"
+        title="About L.J. Cox" 
+        description="L.J. Cox, founder of LexiMentis: former litigator, former AIG Director of Legal Invoice Review, and legal AI engineer."
+        keywords="legal operations consultant, legal AI consultant, legal spend management, Kansas City legal operations"
         canonical="/about"
         schema={schema}
       />
       {/* Hero Section */}
-      <div className="bg-gradient-to-br from-accent-800 to-accent-900 dark:from-accent-800 dark:to-secondary-900 text-white py-20">
+      <div className="bg-gradient-to-br from-accent-800 to-accent-900 dark:from-accent-800 dark:to-secondary-900 text-white pt-32 pb-20">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-6">
               Meet the Expert Behind LexiMentis
             </h1>
             <p className="text-xl text-accent-100 mb-8">
-              Combining 20+ years of deep legal expertise with cutting-edge AI technology to transform workers compensation practice.
+              Two decades inside litigation and legal operations, now building the AI systems that legal teams actually use.
             </p>
           </div>
         </div>
@@ -50,10 +50,7 @@ const AboutPage = () => {
             {/* Column 1: Profile Image & Stats */}
             <div className="md:col-span-1">
               <div className="aspect-square bg-neutral-200 dark:bg-secondary-700 rounded-xl mb-6 overflow-hidden border-4 border-red-500 dark:border-accent-400">
-                <img src={profilePic} alt="Profile" className="object-cover w-full h-full" />
-                <div className="h-full w-full bg-gradient-to-br from-accent-600 to-accent-800 flex items-center justify-center">
-                  <span className="text-3xl font-bold text-white">LJ</span>
-                </div>
+                <img src={profilePic} alt="L.J. Cox" className="object-cover w-full h-full" />
               </div>
               
               <div className="space-y-4">
@@ -90,23 +87,23 @@ const AboutPage = () => {
                 <h2 className="text-2xl font-bold text-secondary-900 dark:text-white mb-4">L.J. Cox</h2>
                 <h3 className="text-xl text-accent-800 dark:text-accent-400 mb-6">Legal Operations & AI Consultant</h3>
                 
-                <div className="prose prose-lg dark:prose-invert max-w-none text-secondary-600 dark:text-neutral-300">
+                <div className="prose prose-lg dark:prose-invert max-w-none space-y-4 text-secondary-600 dark:text-neutral-300">
                   <p>
                     With over 20 years of experience in legal operations and technology, I've dedicated my career to transforming how legal work gets done. My journey has taken me from practicing law at prestigious firms like Shook Hardy & Bacon to overseeing $500M+ in legal spend as Director of Legal Invoice Review at AIG.
                   </p>
                   <p>
-                    Throughout my career, I've consistently identified opportunities to optimize legal processes, reduce costs, and improve outcomes. Now, I'm combining my deep legal expertise with cutting-edge AI technology to revolutionize workers compensation practice in Missouri and Kansas.
+                    Throughout my career, I've consistently identified opportunities to optimize legal processes, reduce costs, and improve outcomes. Now I combine that legal and operational experience with hands-on AI engineering, building retrieval-augmented and fine-tuned LLM systems and helping legal departments and insurers get measurable value from them.
                   </p>
                   <p>
-                    My unique background bridges the gap between legal strategy and technology implementation. I understand firsthand the challenges that law firms, insurance companies, and businesses face in managing workers compensation cases efficiently while maintaining quality and compliance.
+                    My unique background bridges the gap between legal strategy and technology implementation. I understand firsthand the challenges that law firms, insurance companies, and businesses face in managing litigation, claims, and legal spend efficiently while maintaining quality and compliance.
                   </p>
                 </div>
               </div>
               
               <div className="border-t border-neutral-200 dark:border-secondary-700 pt-8">
-                <h3 className="text-2xl font-bold text-secondary-900 dark:text-white mb-4">Why Kansas and Missouri Workers Compensation?</h3>
+                <h3 className="text-2xl font-bold text-secondary-900 dark:text-white mb-4">Why Start with Workers' Compensation?</h3>
                 
-                <div className="prose prose-lg dark:prose-invert max-w-none text-secondary-600 dark:text-neutral-300">
+                <div className="prose prose-lg dark:prose-invert max-w-none space-y-4 text-secondary-600 dark:text-neutral-300">
                   <p>
                    Workers Compensation law presents a unique opportunity for AI transformation. It's a statute and form-driven specialty that requires consistent processes across similar cases. Many tasks currently handled by paralegals at significant cost can be automated through smart application of AI technology.
                   </p>
@@ -119,7 +116,7 @@ const AboutPage = () => {
               <div className="border-t border-neutral-200 dark:border-secondary-700 pt-8">
                 <h3 className="text-2xl font-bold text-secondary-900 dark:text-white mb-4">The Vision</h3>
                 
-                <div className="prose prose-lg dark:prose-invert max-w-none text-secondary-600 dark:text-neutral-300">
+                <div className="prose prose-lg dark:prose-invert max-w-none space-y-4 text-secondary-600 dark:text-neutral-300">
                   <p>
                     My vision is to create an AI assistant that serves as a true force multiplier for legal professionals handling workers compensation cases. By automating routine tasks, extracting critical information from documents, completing forms, and providing reliable guidance, we can dramatically reduce the administrative burden while improving consistency and quality.
                   </p>
@@ -401,16 +398,16 @@ const AboutPage = () => {
       {/* CTA Section */}
       <div className="py-16 bg-accent-50 dark:bg-accent-900/30">
         <div className="container mx-auto px-6 max-w-3xl text-center">
-          <h2 className="text-3xl font-bold text-secondary-900 dark:text-white mb-4">Ready to Transform Your Workers Comp Practice?</h2>
+          <h2 className="text-3xl font-bold text-secondary-900 dark:text-white mb-4">Let's Talk About Your Legal Operations</h2>
           <p className="text-lg text-secondary-600 dark:text-neutral-300 mb-8">
-            Schedule a personalized consultation to see how my expertise and AI solutions can reduce your administrative burden and improve outcomes.
+            Book a free 30-minute consultation to talk through your challenge and whether AI or a process change will actually pay off.
           </p>
           <div className="flex justify-center">
             <Link 
               to="/book"
               className="px-8 py-3 bg-accent-800 hover:bg-accent-700 text-white font-medium rounded-lg shadow-lg transition duration-200 btn-accent"
             >
-              Book a Demo
+              Book a Consultation
             </Link>
           </div>
         </div>
