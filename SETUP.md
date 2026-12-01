@@ -1,4 +1,4 @@
-# Site setup: booking, bill review demo, staging
+# Site setup: booking, demos, staging
 
 The `/book` page is a custom scheduler. It reads free/busy times from your
 Google Calendar and, when someone books, creates the event on your calendar
@@ -114,3 +114,50 @@ written; review it before quoting scores.
 
 "Try your own invoice" parses LEDES 1998B and CSV files entirely in the
 browser. Nothing is uploaded.
+
+## The other demos
+
+All demos are listed at `/demos`. Each follows the bill review pattern:
+fictional data, code checks in the browser, AI steps only on built-in
+samples, and an answer key written by hand.
+
+| Page | What runs where | AI endpoint | Recorder |
+| --- | --- | --- | --- |
+| `/contract-review` | Playbook code checks in the browser (`src/contracts/engine.mjs`) | `api/contract-review.mjs` | `scripts/record-contracts.mjs` |
+| `/records` | Page sorting, dates through OCR errors, duplicates, conflicts in the browser (`src/records/engine.mjs`) | `api/records.mjs` | `scripts/record-records.mjs` |
+| `/ask` | BM25 live; embedding and reranker scores precomputed (`src/rag/scores.json`) | `api/ask.mjs` | `scripts/record-ask.mjs` |
+| `/analytics` | Everything in the browser from `src/analytics/data.json`; no AI | none | none |
+| `/small-firms` | Static walkthrough; examples written by hand | none | none |
+
+### Turning on the AI steps
+
+1. Create an API key in the Anthropic Console and set a **monthly spend limit
+   of $25** on it (Console, Settings, Limits). The endpoints only run the
+   built-in samples and cache each result for a week, so normal traffic costs
+   far less, but the limit is the hard stop.
+2. Add `ANTHROPIC_API_KEY` to the Vercel project (Production, and Preview for
+   staging). `BILL_REVIEW_MODEL` optionally changes the model for every demo.
+3. Optional but recommended: record a run of every demo so pages open on real
+   results instantly, then commit the four `recorded.mjs` files:
+
+```bash
+ANTHROPIC_API_KEY=sk-ant-... npm run record:demos
+```
+
+Until a key or a recording exists, each demo shows its code steps and offers
+the hand-written answer key, labeled as such.
+
+### Regenerating data
+
+- Analytics: `node scripts/generate-analytics.mjs` (seeded, so it only changes
+  when the script does).
+- RAG: after editing `src/rag/corpus.mjs`, rerun the embeddings:
+  `npm i --no-save @huggingface/transformers@3.0.2 --onnxruntime-node-install-cuda=skip`
+  then `node scripts/embed-rag.mjs`. The page text says embeddings alone trail
+  keyword search on this library; `npm run test:demos` fails if that stops
+  being true.
+- Records: the Kansas and Missouri packets are in `src/records/packet.mjs`.
+  The state comparison cites K.S.A. 44-510d, 44-501(e), 44-508 and RSMo
+  287.190, 287.020; recheck them before relying on the page.
+
+`npm run test:demos` runs every engine's regression test; CI runs it on each push.

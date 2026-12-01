@@ -35,6 +35,7 @@
     "build": "REACT_APP_VERCEL_ENV=$VERCEL_ENV REACT_APP_GIT_BRANCH=$VERCEL_GIT_COMMIT_REF react-scripts build",
     "test": "react-scripts test",
     "test:billreview": "node scripts/test-billreview.mjs",
+    "record:demos": "node scripts/record-review.mjs && node scripts/record-contracts.mjs && node scripts/record-records.mjs && node scripts/record-ask.mjs",
     "test:demos": "node scripts/test-billreview.mjs && node scripts/test-contracts.mjs && node scripts/test-analytics.mjs && node scripts/test-records.mjs && node scripts/test-rag.mjs",
     "eject": "react-scripts eject"
   },
