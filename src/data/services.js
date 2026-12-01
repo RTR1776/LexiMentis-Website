@@ -81,6 +81,7 @@ const services = [
     icon: 'BrainCircuit',
     title: 'Legal AI Systems: RAG & Fine-Tuned LLMs',
     shortTitle: 'Legal AI Systems',
+    demo: '/ask',
     summary:
       'Retrieval-augmented and fine-tuned language model systems built on your own documents, with evaluation you can trust.',
     metaDescription:

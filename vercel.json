@@ -51,6 +51,9 @@
     },
     "api/records.mjs": {
       "maxDuration": 60
+    },
+    "api/ask.mjs": {
+      "maxDuration": 30
     }
   }
 }

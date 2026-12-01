@@ -66,8 +66,8 @@ export default function DemosPage({ ready = DEMOS.map((d) => d.path) }) {
       <section className="wrap pt-10 sm:pt-14">
         <h1 className="max-w-3xl text-4xl text-ink sm:text-5xl">See the work before the call</h1>
         <p className="mt-4 prose-measure text-lg text-ink-2">
-          Each service has something you can use, not a video. All data is fictional. The AI steps that need a model were run ahead of time on
-          the same pipelines a client engagement uses.
+          Each service has something you can use, not a video. All data is fictional. The code steps run in your browser; the AI steps run only
+          on the built-in samples, and every demo is scored against an answer key written by hand.
         </p>
       </section>
       <section className="wrap mt-10">

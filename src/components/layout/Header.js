@@ -4,8 +4,9 @@ import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import Logo from './Logo';
 
+const DEMO_PATHS = ['/demos', '/bill-review', '/analytics', '/contract-review', '/records', '/ask', '/small-firms'];
 const NAV = [
-  { name: 'Bill review demo', path: '/bill-review' },
+  { name: 'Demos', path: '/demos', match: DEMO_PATHS },
   { name: 'Services', path: '/services' },
   { name: 'About', path: '/about' },
 ];
@@ -17,9 +18,9 @@ const Header = ({ scrolled }) => {
 
   useEffect(() => setOpen(false), [pathname]);
 
-  const linkClass = ({ isActive }) =>
+  const linkClass = (item) => ({ isActive }) =>
     `relative py-1 text-[15px] font-medium transition-colors ${
-      isActive ? 'text-ink after:absolute after:inset-x-0 after:-bottom-[17px] after:h-0.5 after:bg-pen' : 'text-ink-2 hover:text-ink'
+      isActive || item.match?.includes(pathname) ? 'text-ink after:absolute after:inset-x-0 after:-bottom-[17px] after:h-0.5 after:bg-pen' : 'text-ink-2 hover:text-ink'
     }`;
 
   const themeButton = (
@@ -44,7 +45,7 @@ const Header = ({ scrolled }) => {
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
           {NAV.map((item) => (
-            <NavLink key={item.path} to={item.path} className={linkClass}>
+            <NavLink key={item.path} to={item.path} className={linkClass(item)}>
               {item.name}
             </NavLink>
           ))}

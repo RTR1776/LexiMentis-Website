@@ -16,6 +16,7 @@ const SmallFirmsPage = lazy(() => import('./pages/SmallFirmsPage'));
 const ContractReviewDemo = lazy(() => import('./pages/ContractReviewDemo'));
 const AnalyticsDemo = lazy(() => import('./pages/AnalyticsDemo'));
 const RecordsDemo = lazy(() => import('./pages/RecordsDemo'));
+const AskDemo = lazy(() => import('./pages/AskDemo'));
 const HowItWorksPage = lazy(() => import('./pages/HowItWorks'));
 const DemoPage = lazy(() => import('./pages/AIDemo'));
 const CalculatorPage = lazy(() => import('./pages/CostSavingsCalculator'));
@@ -40,12 +41,13 @@ function App() {
           <Routes>
             <Route path="/" element={<Layout />}>
               <Route index element={<LexiMentisLanding />} />
-              <Route path="demos" element={<DemosPage ready={['/bill-review', '/analytics', '/contract-review', '/records', '/small-firms']} />} />
+              <Route path="demos" element={<DemosPage />} />
               <Route path="bill-review" element={<BillReviewDemo />} />
               <Route path="small-firms" element={<SmallFirmsPage />} />
               <Route path="contract-review" element={<ContractReviewDemo />} />
               <Route path="analytics" element={<AnalyticsDemo />} />
               <Route path="records" element={<RecordsDemo />} />
+              <Route path="ask" element={<AskDemo />} />
               <Route path="services" element={<ServicesPage />} />
               <Route path="services/:slug" element={<ServiceDetailPage />} />
               <Route path="about" element={<AboutPage />} />

@@ -31,8 +31,10 @@ const Footer = () => {
         <div className="md:col-span-2">
           <h2 className="mb-3 font-sans text-sm font-semibold text-ink">See the work</h2>
           <ul className="space-y-2">
+            <li><Link to="/demos" className={link}>All demos</Link></li>
             <li><Link to="/bill-review" className={link}>Bill review demo</Link></li>
             <li><Link to="/bill-review?tab=yours" className={link}>Check your own invoice</Link></li>
+            <li><Link to="/small-firms" className={link}>Small-office AI setup</Link></li>
             <li><Link to="/about" className={link}>About L.J. Cox</Link></li>
           </ul>
         </div>
