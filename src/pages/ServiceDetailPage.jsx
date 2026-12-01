@@ -43,7 +43,7 @@ const ServiceDetailPage = () => {
         <p className="mt-4 prose-measure text-xl text-ink-2">{service.heroSubheading}</p>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
           <Link to={`/book?service=${service.slug}`} className="button-ink">Talk it through with L.J.</Link>
-          {service.demo && <Link to={service.demo} className="button-line">Try the interactive demo</Link>}
+          {service.demo && <Link to={service.demo} className="button-line">{service.demoLabel || 'Try the interactive demo'}</Link>}
         </div>
       </section>
 

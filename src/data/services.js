@@ -312,6 +312,9 @@ const services = [
     icon: 'Building2',
     title: 'AI Setup for Small Law Firms & Insurance Agencies',
     shortTitle: 'AI Setup for Small Firms',
+    demo: '/small-firms',
+    demoLabel: 'See the 30-day setup',
+    demoKind: 'Interactive walkthrough',
     summary:
       'A fixed-scope setup for Kansas City firms and agencies: Claude or Copilot configured for your office, plus three working automations.',
     metaDescription:

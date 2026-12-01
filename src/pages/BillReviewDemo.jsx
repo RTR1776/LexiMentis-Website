@@ -1,10 +1,10 @@
-import React, { useRef } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import React from 'react';
 import SEO from '../components/SEO';
 import { SAMPLES } from '../billreview/samples.mjs';
 import { useReview } from '../components/billreview/useReview';
 import { Pipeline, Tally } from '../components/billreview/ReviewSummary';
-import { Notice, fmt } from '../components/billreview/bits';
+import { fmt } from '../components/billreview/bits';
+import { ClosingCTA, DemoIntro, DemoTabs, Notice, RunNote, SamplePicker, useParamState } from '../components/demo/kit';
 import ReviewTab from '../components/billreview/ReviewTab';
 import GuidelinesTab from '../components/billreview/GuidelinesTab';
 import ScorecardTab from '../components/billreview/ScorecardTab';
@@ -19,35 +19,20 @@ const TABS = [
   { id: 'yours', label: 'Try your own invoice' },
 ];
 
-const fmtDate = (iso) => {
-  try {
-    return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-  } catch (_) {
-    return iso;
-  }
-};
+const VIEWS = [
+  { id: 'payer', label: "Payer's reviewer", hint: 'Cut what the guidelines do not allow, and write the reduction letter.' },
+  { id: 'firm', label: 'Law firm, before sending', hint: 'Find what the payer will cut, fix it first, and send a clean invoice.' },
+];
 
 export default function BillReviewDemo() {
-  const [params, setParams] = useSearchParams();
-  const sampleKey = SAMPLES.some((s) => s.key === params.get('invoice')) ? params.get('invoice') : SAMPLES[0].key;
-  const tab = TABS.some((t) => t.id === params.get('tab')) ? params.get('tab') : 'review';
-  const review = useReview(sampleKey);
+  const [state, set] = useParamState(
+    { invoice: SAMPLES[0].key, tab: 'review', view: 'payer' },
+    { invoice: SAMPLES.map((s) => s.key), tab: TABS.map((t) => t.id), view: VIEWS.map((v) => v.id) }
+  );
+  const base = useReview(state.invoice);
+  const firm = state.view === 'firm';
+  const review = { ...base, firm };
   const { sample, ai, money, code } = review;
-  const tabRefs = useRef({});
-
-  const set = (next) => {
-    const p = new URLSearchParams(params);
-    Object.entries(next).forEach(([k, v]) => p.set(k, v));
-    setParams(p, { replace: true });
-  };
-
-  const onTabKey = (e, i) => {
-    const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-    if (!dir) return;
-    const next = TABS[(i + dir + TABS.length) % TABS.length];
-    set({ tab: next.id });
-    tabRefs.current[next.id]?.focus();
-  };
 
   const injection = code.screen.length > 0;
   const schema = {
@@ -69,38 +54,40 @@ export default function BillReviewDemo() {
         schema={schema}
       />
 
-      <section className="wrap pt-10 sm:pt-14">
-        <h1 className="max-w-3xl text-4xl text-ink sm:text-5xl">Legal bill review, run on a real pipeline</h1>
-        <p className="mt-4 prose-measure text-lg text-ink-2">
+      <DemoIntro title="Legal bill review, run on a real pipeline">
+        <p>
           Pick a sample invoice. Code checks the math and the rules, Claude makes the judgment calls a carrier's auditor would, and you decide
           what sticks. The carriers, firms, and people are fictional; the review is not.
         </p>
+      </DemoIntro>
 
-        <fieldset className="mt-8">
-          <legend className="sr-only">Sample invoice</legend>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-            {SAMPLES.map((s) => {
-              const active = s.key === sampleKey;
-              const billed = s.entries.reduce((a, e) => a + e.amount, 0);
-              return (
-                <label
-                  key={s.key}
-                  className={`relative cursor-pointer rounded-md border p-4 transition-colors ${
-                    active ? 'border-ink bg-panel shadow-[inset_0_3px_0_rgb(var(--pen))]' : 'border-rule bg-paper hover:border-ink/40'
-                  }`}
-                >
-                  <input type="radio" name="sample" value={s.key} checked={active} onChange={() => set({ invoice: s.key, tab })} className="sr-only" />
-                  <span className="block text-sm text-muted">{s.kind}</span>
-                  <span className="mt-0.5 block font-serif text-lg font-semibold text-ink">{s.title}</span>
-                  <span className="mt-1 block text-sm text-ink-2">{s.blurb}</span>
-                  <span className="num mt-2 block font-mono text-sm text-ink-2">
-                    {s.entries.length} entries · {fmt(billed)}
-                  </span>
-                </label>
-              );
-            })}
+      <section className="wrap">
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <span className="text-sm font-semibold text-ink">Review as</span>
+          <div role="radiogroup" aria-label="Review as" className="inline-flex rounded-md border border-rule bg-panel p-1">
+            {VIEWS.map((v) => (
+              <button
+                key={v.id}
+                type="button"
+                role="radio"
+                aria-checked={state.view === v.id}
+                onClick={() => set({ view: v.id })}
+                className={`rounded px-3 py-1.5 text-sm font-semibold ${state.view === v.id ? 'bg-ink text-paper' : 'text-ink-2 hover:text-ink'}`}
+              >
+                {v.label}
+              </button>
+            ))}
           </div>
-        </fieldset>
+          <span className="text-sm text-ink-2">{VIEWS.find((v) => v.id === state.view).hint}</span>
+        </div>
+
+        <SamplePicker
+          label="Sample invoice"
+          samples={SAMPLES}
+          value={state.invoice}
+          onChange={(k) => set({ invoice: k })}
+          meta={(s) => `${s.entries.length} entries · ${fmt(s.entries.reduce((a, e) => a + e.amount, 0))}`}
+        />
       </section>
 
       <section className="wrap mt-8" aria-label="Review summary">
@@ -146,15 +133,8 @@ export default function BillReviewDemo() {
               {ai.reason} The judgment calls can be shown from the human-labeled answer key instead.
             </Notice>
           )}
-          {ai.status === 'ready' && (
-            <p className="text-sm text-muted">
-              {ai.origin === 'recorded' ? 'Recorded live run' : 'Live run'} on {fmtDate(ai.data.ranAt)} with {ai.data.cost?.model_label || ai.data.model}.{' '}
-              {ai.origin === 'recorded' && (
-                <button type="button" onClick={review.fetchLive} className="link-ink font-normal">Run it again live</button>
-              )}
-              {ai.data.claude.notes?.length > 0 && <span className="block">Reviewer note: {ai.data.claude.notes[0]}</span>}
-            </p>
-          )}
+          <RunNote ai={ai} onRerun={review.fetchLive} />
+          {ai.status === 'ready' && ai.data.claude.notes?.length > 0 && <p className="text-sm text-muted">Reviewer note: {ai.data.claude.notes[0]}</p>}
           <p className="text-sm text-muted">
             The samples are seeded heavily so every issue type shows up. Real invoices usually run 3 to 6% in reductions.
           </p>
@@ -162,46 +142,19 @@ export default function BillReviewDemo() {
       </section>
 
       <section className="wrap mt-10">
-        <div role="tablist" aria-label="Demo sections" className="-mx-1 flex gap-1 overflow-x-auto border-b border-rule px-1">
-          {TABS.map((t, i) => (
-            <button
-              key={t.id}
-              ref={(el) => { tabRefs.current[t.id] = el; }}
-              role="tab"
-              id={`tab-${t.id}`}
-              aria-selected={tab === t.id}
-              aria-controls={`panel-${t.id}`}
-              tabIndex={tab === t.id ? 0 : -1}
-              onClick={() => set({ tab: t.id })}
-              onKeyDown={(e) => onTabKey(e, i)}
-              className={`-mb-px whitespace-nowrap border-b-2 px-3 py-2.5 text-[15px] font-medium ${
-                tab === t.id ? 'border-pen text-ink' : 'border-transparent text-ink-2 hover:text-ink'
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-        <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} className="pt-6">
-          {tab === 'review' && <ReviewTab review={review} />}
-          {tab === 'guidelines' && <GuidelinesTab review={review} />}
-          {tab === 'scorecard' && <ScorecardTab review={review} />}
-          {tab === 'how' && <HowItWorksTab review={review} />}
-          {tab === 'yours' && <TryYourOwnTab />}
-        </div>
+        <DemoTabs tabs={TABS} value={state.tab} onChange={(id) => set({ tab: id })}>
+          {state.tab === 'review' && <ReviewTab review={review} />}
+          {state.tab === 'guidelines' && <GuidelinesTab review={review} />}
+          {state.tab === 'scorecard' && <ScorecardTab review={review} />}
+          {state.tab === 'how' && <HowItWorksTab review={review} />}
+          {state.tab === 'yours' && <TryYourOwnTab />}
+        </DemoTabs>
       </section>
 
-      <section className="wrap mt-16">
-        <div className="flex flex-col gap-4 border-t border-ink/40 pt-6 md:flex-row md:items-center md:justify-between">
-          <p className="max-w-2xl font-serif text-2xl text-ink">
-            Want to see what this would have caught on your own invoices?
-          </p>
-          <div className="flex gap-3">
-            <Link to="/book?service=legal-bill-review" className="button-ink">Book a call</Link>
-            <Link to="/services/legal-bill-review" className="button-line">How engagements work</Link>
-          </div>
-        </div>
-      </section>
+      <ClosingCTA
+        question={firm ? 'Want every invoice checked against the payer\'s rules before it goes out?' : 'Want to see what this would have caught on your own invoices?'}
+        service="legal-bill-review"
+      />
     </div>
   );
 }

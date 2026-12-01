@@ -1,21 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Check, Download, X } from 'lucide-react';
+import { Check, Download, FileText, X } from 'lucide-react';
 import { ISSUE_LABELS, UTBMS_NAMES } from '../../billreview/rulebooks.mjs';
 import { Cite, Confidence, SourceBadge, fmt, fmtHours } from './bits';
 import { findingKey } from './useReview';
 import { download, toCsv } from './files';
-
-const useIsWide = () => {
-  const q = '(min-width: 1024px)';
-  const [wide, setWide] = useState(() => (typeof window !== 'undefined' ? window.matchMedia(q).matches : true));
-  useEffect(() => {
-    const mq = window.matchMedia(q);
-    const on = (e) => setWide(e.matches);
-    mq.addEventListener?.('change', on);
-    return () => mq.removeEventListener?.('change', on);
-  }, []);
-  return wide;
-};
+import { useIsWide } from '../demo/kit';
+import LetterDialog from './LetterDialog';
 
 const EDITABLE = ['rewrite', 'split', 'redact', 'recode', 'escalate'];
 
@@ -29,7 +19,7 @@ function FindingCard({ f, review }) {
   let effect = null;
   if (imp.wholeInvoice) effect = <span className="text-caution">Holds the whole invoice until redacted</span>;
   else if (imp.held) effect = <span className="text-caution">Line held until corrected</span>;
-  else if (imp.cut > 0) effect = <span className="num font-mono text-pen">-{fmt(imp.cut)}</span>;
+  else if (imp.cut > 0) effect = <span className="num font-mono text-pen">{review.firm ? 'At risk ' : ''}-{fmt(imp.cut)}</span>;
   else if (f.issue_type === 'PROMPT_INJECTION') effect = <span className="text-pen">Sent to a person</span>;
   else effect = <span className="text-muted">No dollar change</span>;
 
@@ -71,7 +61,7 @@ function FindingCard({ f, review }) {
             onClick={() => review.decide(f, 'accept')}
             className={`inline-flex items-center gap-1.5 rounded border px-3 py-1.5 text-sm font-semibold ${decision === 'accept' ? 'border-ledger bg-ledger text-paper' : 'border-rule text-ink hover:border-ledger'}`}
           >
-            <Check className="h-4 w-4" aria-hidden="true" /> Accept
+            <Check className="h-4 w-4" aria-hidden="true" /> {review.firm ? 'Fix it' : 'Accept'}
           </button>
           <button
             type="button"
@@ -79,7 +69,7 @@ function FindingCard({ f, review }) {
             onClick={() => review.decide(f, 'reject')}
             className={`inline-flex items-center gap-1.5 rounded border px-3 py-1.5 text-sm font-semibold ${decision === 'reject' ? 'border-ink-2 bg-ink-2 text-paper' : 'border-rule text-ink hover:border-ink-2'}`}
           >
-            <X className="h-4 w-4" aria-hidden="true" /> Reject
+            <X className="h-4 w-4" aria-hidden="true" /> {review.firm ? 'Leave as is' : 'Reject'}
           </button>
         </div>
       )}
@@ -168,6 +158,7 @@ export default function ReviewTab({ review }) {
   const { sample, findings } = review;
   const [filter, setFilter] = useState('flagged');
   const [selected, setSelected] = useState(null);
+  const [letterOpen, setLetterOpen] = useState(false);
 
   const byEntry = useMemo(() => {
     const m = {};
@@ -244,13 +235,16 @@ export default function ReviewTab({ review }) {
         </div>
         <div className="flex flex-wrap gap-2 [&>button]:whitespace-nowrap">
           <button type="button" onClick={review.acceptConfident} className="button-line px-3 py-1.5 text-sm">
-            Accept exact and high-confidence
+            {review.firm ? 'Fix exact and high-confidence' : 'Accept exact and high-confidence'}
+          </button>
+          <button type="button" onClick={() => setLetterOpen(true)} className="button-line px-3 py-1.5 text-sm">
+            <FileText className="h-4 w-4" aria-hidden="true" /> {review.firm ? 'Pre-bill memo' : 'Reduction letter'}
           </button>
           <button type="button" onClick={exportReview} className="button-line px-3 py-1.5 text-sm" title="Every finding with its decision, as CSV">
             <Download className="h-4 w-4" aria-hidden="true" /> Findings
           </button>
           <button type="button" onClick={exportCorrected} className="button-line px-3 py-1.5 text-sm" title="Each line with the approved amount, as CSV">
-            <Download className="h-4 w-4" aria-hidden="true" /> Approved invoice
+            <Download className="h-4 w-4" aria-hidden="true" /> {review.firm ? 'Corrected invoice' : 'Approved invoice'}
           </button>
         </div>
       </div>
@@ -289,6 +283,7 @@ export default function ReviewTab({ review }) {
           </aside>
         )}
       </div>
+      <LetterDialog open={letterOpen} onClose={() => setLetterOpen(false)} review={review} firm={review.firm} />
     </div>
   );
 }

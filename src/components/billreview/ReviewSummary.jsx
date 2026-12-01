@@ -60,7 +60,7 @@ export const Pipeline = ({ review }) => {
       <Stage n={3} title="Judgment calls" who="Claude" status={aiStatus} detail={aiDetail} />
       <Stage
         n={4}
-        title="Your decision"
+        title={review.firm ? 'Fix before sending' : 'Your decision'}
         who="person"
         status={decided === findings.length && findings.length ? 'done' : 'waiting'}
         detail={`${decided} of ${findings.length} findings decided`}
@@ -80,24 +80,24 @@ const Row = ({ label, value, sub, strong, tone }) => (
 );
 
 export const Tally = ({ review }) => {
-  const { money, approvedMoney, findings, decisions } = review;
+  const { money, approvedMoney, findings, decisions, firm } = review;
   const heldCuts = money.held_lines.reduce((a, id) => a + (money.per_entry[id] || 0), 0);
   const payable = money.whole_invoice_held ? 0 : money.billed - money.likely_reduction - (money.held_amount - heldCuts);
   const anyDecided = findings.some((f) => decisions[`${f.entry_id}|${f.issue_type}`]);
   return (
     <dl className="text-[15px]" aria-label="Invoice totals">
       <Row label="Billed" value={fmt(money.billed)} />
-      <Row label="Likely reductions" sub={`${money.reduction_pct}%`} value={`-${fmt(money.likely_reduction)}`} tone="pen" />
+      <Row label={firm ? 'Likely to be cut' : 'Likely reductions'} sub={`${money.reduction_pct}%`} value={`-${fmt(money.likely_reduction)}`} tone="pen" />
       <Row
         label="Held until corrected"
         sub={money.whole_invoice_held ? 'whole invoice' : `${money.held_lines.length} line${money.held_lines.length === 1 ? '' : 's'}`}
         value={money.whole_invoice_held ? 'All' : fmt(money.held_amount)}
         tone="caution"
       />
-      <Row label={money.whole_invoice_held ? 'Payable after resubmission' : 'Payable now'} value={money.whole_invoice_held ? fmt(money.billed - money.likely_reduction) : fmt(payable)} strong />
+      <Row label={money.whole_invoice_held ? 'Payable after resubmission' : firm ? 'Paid if sent as is' : 'Payable now'} value={money.whole_invoice_held ? fmt(money.billed - money.likely_reduction) : fmt(payable)} strong />
       {anyDecided && (
         <p className="mt-2 text-sm text-ink-2">
-          You've approved <span className="num font-mono text-pen">-{fmt(approvedMoney.likely_reduction)}</span> of the reductions so far.
+          {firm ? 'Fixes so far protect ' : "You've approved "}<span className="num font-mono text-pen">{firm ? '' : '-'}{fmt(approvedMoney.likely_reduction)}</span>{firm ? '.' : ' of the reductions so far.'}
         </p>
       )}
     </dl>

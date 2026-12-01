@@ -38,7 +38,7 @@ const ServicesPage = () => (
                 <span className="block font-serif text-2xl font-semibold text-ink group-hover:underline group-hover:decoration-pen group-hover:decoration-2 group-hover:underline-offset-4">
                   {s.title}
                 </span>
-                {s.demo && <span className="mt-1 block text-sm font-semibold text-pen">Interactive demo available</span>}
+                {s.demo && <span className="mt-1 block text-sm font-semibold text-pen">{s.demoKind || 'Interactive demo available'}</span>}
               </span>
               <span className="text-[16px] text-ink-2">{s.summary}</span>
             </Link>
