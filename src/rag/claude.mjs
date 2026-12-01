@@ -5,7 +5,7 @@
 import { callClaude, costOf, DEFAULT_MODEL } from '../billreview/claude.mjs';
 import { CHUNKS } from './corpus.mjs';
 import { ANSWER_SYSTEM, answerSchema, answerUser, bm25Index, rankings } from './engine.mjs';
-import scores from './scores.json' with { type: 'json' };
+import scores from './scores.mjs';
 
 const bm25 = bm25Index(CHUNKS);
 

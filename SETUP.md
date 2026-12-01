@@ -125,7 +125,7 @@ samples, and an answer key written by hand.
 | --- | --- | --- | --- |
 | `/contract-review` | Playbook code checks in the browser (`src/contracts/engine.mjs`) | `api/contract-review.mjs` | `scripts/record-contracts.mjs` |
 | `/records` | Page sorting, dates through OCR errors, duplicates, conflicts in the browser (`src/records/engine.mjs`) | `api/records.mjs` | `scripts/record-records.mjs` |
-| `/ask` | BM25 live; embedding and reranker scores precomputed (`src/rag/scores.json`) | `api/ask.mjs` | `scripts/record-ask.mjs` |
+| `/ask` | BM25 live; embedding and reranker scores precomputed (`src/rag/scores.mjs`) | `api/ask.mjs` | `scripts/record-ask.mjs` |
 | `/analytics` | Everything in the browser from `src/analytics/data.json`; no AI | none | none |
 | `/small-firms` | Static walkthrough; examples written by hand | none | none |
 

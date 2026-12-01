@@ -4,7 +4,7 @@
  * Three setups, all ranking the same chunks:
  *   keyword   BM25 over the chunk text, run live in the browser
  *   embedding cosine similarity of all-MiniLM-L6-v2 sentence embeddings,
- *             computed ahead of time by scripts/embed-rag.mjs (scores.json)
+ *             computed ahead of time by scripts/embed-rag.mjs (scores.mjs)
  *   hybrid    reciprocal rank fusion of the two, then the top 20 re-scored by a
  *             cross-encoder reranker (ms-marco-MiniLM-L-6-v2), also precomputed
  *

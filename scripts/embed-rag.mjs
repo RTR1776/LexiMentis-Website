@@ -10,7 +10,7 @@
  * Models (downloaded from Hugging Face on first run):
  *   Xenova/all-MiniLM-L6-v2         sentence embeddings, mean pooled, normalized
  *   Xenova/ms-marco-MiniLM-L-6-v2   cross-encoder reranker
- * Writes src/rag/scores.json.
+ * Writes src/rag/scores.mjs.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -53,5 +53,5 @@ for (const q of QUESTIONS) {
 }
 
 const out = { embeddingModel: EMB, rerankModel: RR, generatedAt: new Date().toISOString().slice(0, 10), emb, rerank };
-fs.writeFileSync(path.join(root, 'src/rag/scores.json'), JSON.stringify(out));
-console.log(`Wrote src/rag/scores.json: ${QUESTIONS.length} questions x ${CHUNKS.length} chunks`);
+fs.writeFileSync(path.join(root, 'src/rag/scores.mjs'), `// Precomputed embedding and reranker scores. Regenerate with scripts/embed-rag.mjs.\nconst scores = ${JSON.stringify(out)};\nexport default scores;\n`);
+console.log(`Wrote src/rag/scores.mjs: ${QUESTIONS.length} questions x ${CHUNKS.length} chunks`);

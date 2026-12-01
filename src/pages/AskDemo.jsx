@@ -3,7 +3,7 @@ import SEO from '../components/SEO';
 import { ClosingCTA, DemoIntro, DemoTabs, Notice, RunNote, SourceBadge, useParamState, useSampleRun } from '../components/demo/kit';
 import { CHUNKS, DOCS, QUESTIONS } from '../rag/corpus.mjs';
 import { RECORDED } from '../rag/recorded.mjs';
-import scores from '../rag/scores.json';
+import scores from '../rag/scores.mjs';
 import { SETUPS, bm25Index, evaluate, metrics, rankings } from '../rag/engine.mjs';
 
 const TABS = [
