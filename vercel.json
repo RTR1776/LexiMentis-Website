@@ -48,6 +48,9 @@
     },
     "api/contract-review.mjs": {
       "maxDuration": 60
+    },
+    "api/records.mjs": {
+      "maxDuration": 60
     }
   }
 }

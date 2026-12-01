@@ -203,6 +203,7 @@ const services = [
     icon: 'FileSearch',
     title: 'Medical Record & Document Extraction',
     shortTitle: 'Document Intelligence',
+    demo: '/records',
     summary:
       'AI extraction and summarization for medical records, claim files, and other high-volume legal documents.',
     metaDescription:
