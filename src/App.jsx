@@ -17,10 +17,6 @@ const ContractReviewDemo = lazy(() => import('./pages/ContractReviewDemo'));
 const AnalyticsDemo = lazy(() => import('./pages/AnalyticsDemo'));
 const RecordsDemo = lazy(() => import('./pages/RecordsDemo'));
 const AskDemo = lazy(() => import('./pages/AskDemo'));
-const HowItWorksPage = lazy(() => import('./pages/HowItWorks'));
-const DemoPage = lazy(() => import('./pages/AIDemo'));
-const CalculatorPage = lazy(() => import('./pages/CostSavingsCalculator'));
-const CaseManagementDashboard = lazy(() => import('./pages/CaseManagementDashboard'));
 
 // Single-page apps keep the previous scroll position on navigation; reset it.
 const ScrollToTop = () => {
@@ -52,11 +48,6 @@ function App() {
               <Route path="services/:slug" element={<ServiceDetailPage />} />
               <Route path="about" element={<AboutPage />} />
               <Route path="book" element={<BookingPage />} />
-              {/* Workers' comp assistant showcase */}
-              <Route path="how-it-works" element={<HowItWorksPage />} />
-              <Route path="demo" element={<DemoPage />} />
-              <Route path="calculator" element={<CalculatorPage />} />
-              <Route path="case-management" element={<CaseManagementDashboard />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>
