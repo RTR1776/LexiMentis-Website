@@ -1,0 +1,26 @@
+{
+  "kestrel": {
+    "invoice_id": "kestrel",
+    "label": "Kestrel Ridge Distribution: ransomware (demo invoice)",
+    "engagement": "ENG-2610-0417",
+    "client": "Kestrel Ridge Distribution Co.",
+    "matter": "Ransomware incident response",
+    "counsel": "Marlow & Vance LLP (breach counsel)",
+    "payer": "Northgate Specialty Insurance",
+    "claim": "NG-CY-26-04417",
+    "period": "Oct 6 - Oct 17, 2026",
+    "sow_notes": "Retained by breach counsel; work performed at direction of counsel. Approved staffing: 1 Director, 1 Senior Consultant, 1 Consultant, up to 2 Analysts, 1 Engagement Manager. On-site containment travel approved (Denver to Omaha). No daily-cap exceptions pre-approved."
+  },
+  "bellwether": {
+    "invoice_id": "bellwether",
+    "label": "Bellwether Dental Partners: email compromise (holdout invoice)",
+    "engagement": "ENG-2610-0452",
+    "client": "Bellwether Dental Partners",
+    "matter": "Business email compromise investigation",
+    "counsel": "Ashby Crane LLP (breach counsel)",
+    "payer": "Northgate Specialty Insurance",
+    "claim": "NG-CY-26-04452",
+    "period": "Oct 13 - Oct 22, 2026",
+    "sow_notes": "Retained by breach counsel; work performed at direction of counsel. Approved staffing: 1 Director, 1 Senior Consultant, 1 Consultant, 1 Analyst, 1 Engagement Manager. Remote engagement, no travel. No daily-cap exceptions pre-approved."
+  }
+}

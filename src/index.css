@@ -2,76 +2,174 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * LexiMentis design system: ledger paper, navy ink, and the reviewer's red pen.
+ * Red is reserved for review marks (cuts, flags, citations) and the logo.
+ * Green marks what passes. Primary actions are ink, not red.
+ */
 @layer base {
   :root {
-    /* Brand Colors */
-    --color-primary: #D40000;   /* LexiMentis Red */
-    --color-secondary: #0E0606; /* Charcoal Black */
-    --color-accent: #2C3E50;    /* Slate Blue */
+    --paper: 247 248 245;
+    --panel: 255 255 255;
+    --rule: 219 225 220;
+    --ink: 22 31 45;
+    --ink-2: 63 74 91;
+    --muted: 104 115 131;
+    --pen: 196 18 47;
+    --pen-soft: 252 234 236;
+    --ledger: 28 107 81;
+    --ledger-soft: 228 242 235;
+    --band: 25 38 54;
+    --ai: 48 77 158;
+    --ai-soft: 232 237 250;
+    --code: 14 104 96;
+    --code-soft: 226 242 239;
+    --caution: 146 86 0;
+    --caution-soft: 254 243 219;
+    /* Chart series (validated categorical slots 1-3) */
+    --series-1: 37 125 224;
+    --series-2: 244 114 48;
+    --series-3: 0 184 148;
+  }
 
-    /* Neutral Colors (Light Mode) */
-    --color-bg: #FFFFFF;        /* Main page background */
-    --color-bg-alt: #F7F7F7;    /* Alternate background */
-    --color-border: #CCCCCC;    /* Border and divider color */
-    --color-text: #0E0606;      /* Main text color */
-    --color-text-muted: #666666;/* Secondary text */
-    --color-text-inverse: #FFFFFF; /* Text on dark backgrounds */
+  html.dark {
+    --paper: 15 19 26;
+    --panel: 22 28 37;
+    --rule: 45 54 68;
+    --ink: 231 235 240;
+    --ink-2: 192 200 211;
+    --muted: 143 153 168;
+    --pen: 244 98 114;
+    --pen-soft: 64 22 30;
+    --ledger: 92 196 152;
+    --ledger-soft: 17 50 39;
+    --band: 10 14 20;
+    --ai: 150 172 240;
+    --ai-soft: 30 37 64;
+    --code: 90 204 188;
+    --code-soft: 14 48 46;
+    --caution: 240 186 90;
+    --caution-soft: 58 42 12;
+    --series-1: 51 140 237;
+    --series-2: 231 102 36;
+    --series-3: 0 168 136;
   }
 
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
-  
+
   body {
-    @apply font-sans text-secondary-900;
-    background-color: var(--color-bg);
-    color: var(--color-text);
-  }
-  
-  body.dark-mode {
-    --color-bg: #121212;
-    --color-bg-alt: #1F1F1F;
-    --color-border: #444444;
-    --color-text: #F0F0F0;
-    --color-text-muted: #AAAAAA;
-    
-    background-color: var(--color-bg);
-    color: var(--color-text);
+    @apply bg-paper font-sans text-ink antialiased;
+    font-feature-settings: 'tnum' 0;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif font-bold;
+    @apply font-serif font-semibold;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--ai));
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: rgb(var(--pen) / 0.18);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
   }
 }
 
-.dark a {
-  color: #F0F0F0;
-}
-
-.header.dark {
-  background-color: var(--color-bg-alt);
-  color: var(--color-text);
+/* Only unstyled links; styled links and buttons set their own color */
+.dark a:not([class]) {
+  color: rgb(var(--ink));
 }
 
 @layer components {
+  /* New system */
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+  .button {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 text-[15px] font-semibold transition-colors;
+  }
+  .button-ink {
+    @apply button bg-ink text-paper hover:bg-ink/85;
+  }
+  .button-line {
+    @apply button border border-ink/25 text-ink hover:border-ink/60 hover:bg-ink/[0.04];
+  }
+  .link-ink {
+    @apply font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .prose-measure {
+    max-width: 68ch;
+  }
+
+  /* Legacy classes still used by the showcase pages */
   .btn {
     @apply px-6 py-3 font-medium rounded-md transition-all duration-300;
   }
-  
   .btn-primary {
-    @apply bg-primary-500 text-white hover:bg-primary-600 focus:ring-2 focus:ring-primary-300;
+    @apply bg-ink text-paper hover:bg-ink/85;
   }
-  
   .btn-secondary {
-    @apply bg-white text-primary-500 border-2 border-primary-500 hover:bg-primary-50 
-           dark:bg-transparent dark:text-white dark:border-primary-500 dark:hover:bg-primary-900/30;
+    @apply border border-ink/25 bg-transparent text-ink hover:border-ink/60;
   }
-  
   .btn-accent {
     @apply bg-accent-800 text-white hover:bg-accent-700;
   }
-  
   .container-custom {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
+}
+
+/* Red-pen marks on the home page invoice: drawn once on load */
+@keyframes mark-draw {
+  from { transform: scaleX(0) rotate(-2deg); }
+  to { transform: scaleX(1) rotate(-2deg); }
+}
+@keyframes mark-appear {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: none; }
+}
+.mark-strike {
+  transform: scaleX(0) rotate(-2deg);
+  animation: mark-draw 380ms cubic-bezier(0.3, 0.7, 0.2, 1) forwards;
+}
+.mark-note {
+  opacity: 0;
+  animation: mark-appear 320ms ease-out forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mark-strike { transform: scaleX(1) rotate(-2deg); animation: none; }
+  .mark-note { opacity: 1; animation: none; }
+}
+
+/* Printing the analytics leadership report: only the report shows */
+@media print {
+  body.printing-report * { visibility: hidden; }
+  body.printing-report .print-report, body.printing-report .print-report * { visibility: visible; }
+  body.printing-report .print-report { position: absolute; inset: 0 auto auto 0; width: 100%; max-height: none; overflow: visible; border: 0; box-shadow: none; }
+  body.printing-report .no-print { display: none !important; }
 }

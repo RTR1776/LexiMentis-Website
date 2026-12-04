@@ -2,11 +2,11 @@ import React from 'react';
 import { Helmet } from 'react-helmet';
 
 const SEO = ({ 
-  title = 'AI Workers\' Compensation Assistant', 
-  description = 'AI-powered workers\' compensation assistant for attorneys in Kansas and Missouri',
-  keywords = 'workers compensation, legal AI, Kansas workers comp, Missouri workers comp',
+  title = 'Legal AI & Legal Operations Consulting',
+  description = 'Legal AI systems, legal spend optimization, and legal operations analytics for legal departments, insurers, and claims organizations.',
+  keywords = 'legal AI consulting, legal operations consulting, legal spend management, e-billing, RAG, LLM, legal analytics',
   canonical,
-  image = '/og-image.jpg',
+  image = '/LexiMentis-Logo.png',
   schema
 }) => {
   const siteUrl = 'https://www.leximentis.com';

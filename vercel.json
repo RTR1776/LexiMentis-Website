@@ -1,6 +1,31 @@
 {
+  "redirects": [
+    {
+      "source": "/how-it-works",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/demo",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/calculator",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/case-management",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {
@@ -28,6 +53,29 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/api/(availability|book)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
-  ]
+  ],
+  "functions": {
+    "api/review.mjs": {
+      "maxDuration": 60
+    },
+    "api/contract-review.mjs": {
+      "maxDuration": 60
+    },
+    "api/records.mjs": {
+      "maxDuration": 60
+    },
+    "api/ask.mjs": {
+      "maxDuration": 30
+    }
+  }
 }

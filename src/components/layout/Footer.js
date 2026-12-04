@@ -1,63 +1,60 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useTheme } from '../../context/ThemeContext';
 import Logo from './Logo';
+import services from '../../data/services';
+
+const CONTACT_EMAIL = 'lj.cox@leximentis.com';
 
 const Footer = () => {
-  const { darkMode } = useTheme();
-
+  const link = 'text-ink-2 hover:text-ink';
   return (
-    <footer className={`${darkMode ? 'bg-secondary-800' : 'bg-white'} text-${darkMode ? 'white' : 'secondary-800'}`}>
-      <div className="container-custom py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div>
-            <div className="mb-4">
-              <Logo size="lg" linkTo={null} />
-            </div>
-            <p className={`${darkMode ? 'text-secondary-300' : 'text-secondary-600'}`}>
-              AI-powered workers' compensation assistant for attorneys in Kansas and Missouri.
-            </p>
-          </div>
-          
-          <div>
-            <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
-            <ul className="space-y-2">
-              <li><Link to="/" className={`${darkMode ? 'text-secondary-300' : 'text-secondary-600'} hover:${darkMode ? 'text-white' : 'text-primary-600'} transition-colors`}>Home</Link></li>
-              <li><Link to="/how-it-works" className={`${darkMode ? 'text-secondary-300' : 'text-secondary-600'} hover:${darkMode ? 'text-white' : 'text-primary-600'} transition-colors`}>How It Works</Link></li>
-              <li><Link to="/demo" className={`${darkMode ? 'text-secondary-300' : 'text-secondary-600'} hover:${darkMode ? 'text-white' : 'text-primary-600'} transition-colors`}>Demo</Link></li>
-              <li><Link to="/calculator" className={`${darkMode ? 'text-secondary-300' : 'text-secondary-600'} hover:${darkMode ? 'text-white' : 'text-primary-600'} transition-colors`}>Cost Calculator</Link></li>
-              <li><Link to="/about" className={`${darkMode ? 'text-secondary-300' : 'text-secondary-600'} hover:${darkMode ? 'text-white' : 'text-primary-600'} transition-colors`}>About</Link></li>
-              <li><Link to="/case-management" className={`${darkMode ? 'text-secondary-300' : 'text-secondary-600'} hover:${darkMode ? 'text-white' : 'text-primary-600'} transition-colors`}>Case Management</Link></li>
-            </ul>
-          </div>
-          
-          <div>
-            <h4 className="text-lg font-semibold mb-4">Resources</h4>
-            <ul className="space-y-2">
-              <li><Link to="/kansas-wc-resources" className={`${darkMode ? 'text-secondary-300' : 'text-secondary-600'} hover:${darkMode ? 'text-white' : 'text-primary-600'} transition-colors`}>Kansas WC Resources</Link></li>
-              <li><Link to="/missouri-wc-resources" className={`${darkMode ? 'text-secondary-300' : 'text-secondary-600'} hover:${darkMode ? 'text-white' : 'text-primary-600'} transition-colors`}>Missouri WC Resources</Link></li>
-              <li><Link to="/blog" className={`${darkMode ? 'text-secondary-300' : 'text-secondary-600'} hover:${darkMode ? 'text-white' : 'text-primary-600'} transition-colors`}>Legal AI Blog</Link></li>
-              <li><Link to="/faq" className={`${darkMode ? 'text-secondary-300' : 'text-secondary-600'} hover:${darkMode ? 'text-white' : 'text-primary-600'} transition-colors`}>FAQ</Link></li>
-            </ul>
-          </div>
-          
-          <div>
-            <h4 className="text-lg font-semibold mb-4">Contact Us</h4>
-            <ul className="space-y-2">
-              <li className={`${darkMode ? 'text-secondary-300' : 'text-secondary-600'}`}>Email: lj.cox@leximentis.com</li>
-              <li className={`${darkMode ? 'text-secondary-300' : 'text-secondary-600'}`}>Phone: (913) 523-6061</li>
-              <li><Link to="/book" className="btn btn-accent mt-4">Book a Demo</Link></li>
-            </ul>
-          </div>
+    <footer className="border-t border-rule bg-paper">
+      <div className="wrap grid grid-cols-1 gap-10 py-14 md:grid-cols-12">
+        <div className="md:col-span-4">
+          <Logo className="h-6 w-auto" linkTo={null} />
+          <p className="mt-4 max-w-xs text-ink-2">
+            Legal bill review and legal AI systems, from a former litigator and carrier bill auditor in Olathe, Kansas.
+          </p>
         </div>
-        
-        <div className={`border-t ${darkMode ? 'border-secondary-700' : 'border-neutral-200'} mt-8 pt-8 flex flex-col md:flex-row justify-between`}>
-          <p className={`${darkMode ? 'text-secondary-400' : 'text-secondary-500'}`}>© {new Date().getFullYear()} LexiMentis. All rights reserved.</p>
-          <div className="flex space-x-4 mt-4 md:mt-0">
-            <Link to="/privacy-policy" className={`${darkMode ? 'text-secondary-400' : 'text-secondary-500'} hover:${darkMode ? 'text-white' : 'text-primary-600'}`}>Privacy Policy</Link>
-            <Link to="/terms-of-service" className={`${darkMode ? 'text-secondary-400' : 'text-secondary-500'} hover:${darkMode ? 'text-white' : 'text-primary-600'}`}>Terms of Service</Link>
-          </div>
+
+        <div className="md:col-span-3">
+          <h2 className="mb-3 font-sans text-sm font-semibold text-ink">Services</h2>
+          <ul className="space-y-2">
+            {services.map((s) => (
+              <li key={s.slug}>
+                <Link to={`/services/${s.slug}`} className={link}>{s.shortTitle}</Link>
+              </li>
+            ))}
+          </ul>
         </div>
+
+        <div className="md:col-span-2">
+          <h2 className="mb-3 font-sans text-sm font-semibold text-ink">See the work</h2>
+          <ul className="space-y-2">
+            <li><Link to="/demos" className={link}>All demos</Link></li>
+            <li><Link to="/bill-review" className={link}>Bill review demo</Link></li>
+            <li><Link to="/bill-review?tab=yours" className={link}>Check your own invoice</Link></li>
+            <li><Link to="/small-firms" className={link}>Small-office AI setup</Link></li>
+            <li><Link to="/about" className={link}>About L.J. Cox</Link></li>
+          </ul>
+        </div>
+
+        <div className="md:col-span-3">
+          <h2 className="mb-3 font-sans text-sm font-semibold text-ink">Contact</h2>
+          <ul className="space-y-2">
+            <li><a href={`mailto:${CONTACT_EMAIL}`} className={link}>{CONTACT_EMAIL}</a></li>
+            <li><a href="tel:+19135236061" className={link}>(913) 523-6061</a></li>
+            <li><Link to="/book" className="link-ink">Book a call</Link></li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="wrap border-t border-rule py-6 text-sm text-muted">
+        <p className="max-w-3xl">
+          LexiMentis LLC provides technology and operations consulting. It is not a law firm and does not provide legal advice
+          or legal representation. Sample invoices, carriers, firms, and people in the demos are fictional.
+        </p>
+        <p className="mt-2">© {new Date().getFullYear()} LexiMentis LLC</p>
       </div>
     </footer>
   );

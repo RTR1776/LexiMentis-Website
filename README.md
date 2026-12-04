@@ -1,84 +1,31 @@
-# LexiMentis
+# LexiMentis website
 
-AI-powered legal platform that transforms workers' compensation practice in Kansas and Missouri using the Model Context Protocol (MCP).
+The site for LexiMentis LLC, a legal operations and legal AI consulting practice in Olathe, Kansas: [leximentis.com](https://www.leximentis.com/).
 
-## Overview
+LexiMentis is a consulting firm, not a law firm, and does not give legal advice. Every demo on the site runs on fictional data.
 
-LexiMentis integrates AI technology with deep legal expertise to streamline document processing, case management, and legal research for workers' compensation cases. The platform is designed specifically for small to mid-sized law firms handling workers' compensation cases in Kansas and Missouri.
+## What's here
 
-## Key Features
+- **Pages:** home, services and service detail pages, about, and booking.
+- **Demos:** bill review (`/bill-review`), spend analytics (`/analytics`), agreement review (`/contract-review`), records to chronology (`/records`), answers from documents (`/ask`), and the small-office AI setup walkthrough (`/small-firms`). The hub is `/demos`.
+- **Serverless functions** in `api/`: booking availability and requests, and cached sample runs for the demos. Visitor text never reaches a model; the AI endpoints only replay fixed samples.
 
-- **Document Analysis**: Automated extraction and analysis of legal documents
-- **Medical Record Summarization**: Intelligent processing of medical records to identify key information
-- **Form Automation**: Smart generation of jurisdiction-specific forms
-- **Legal Research**: AI-powered research assistant for workers' compensation law
-- **Case Management**: Workflow automation for managing case progression
-- **Interactive Assistant**: AI assistant specialized in workers' compensation matters
+## Stack
 
-## Architecture
+React 18 (Create React App), React Router, Tailwind CSS, and Vercel for hosting and functions.
 
-LexiMentis is built on the Model Context Protocol (MCP) architecture, providing a modular approach to AI integration:
+## Working on it
 
-- **Document MCP**: Processes and analyzes legal documents
-- **Knowledge MCP**: Maintains legal knowledge base and research capabilities
-- **Medical MCP**: Analyzes medical records and identifies relevant information
-- **Forms MCP**: Automates form completion for different jurisdictions
-- **Workflow MCP**: Manages case processes and workflow automation
-- **Assistant MCP**: Provides interactive assistance to legal professionals
-
-## Technology Stack
-
-### Backend
-- Python 3.10+ with FastAPI
-- Poetry for dependency management
-- MongoDB for vector and document storage
-- Google Cloud Storage for document storage
-- Direct integration with Anthropic Claude and OpenAI APIs
-- PyMuPDF for document processing
-
-### Frontend
-- React with TypeScript
-- Next.js for build and routing
-- Tailwind CSS for styling
-- React Hook Form with Zod validation
-
-### Infrastructure
-- Google Cloud Platform (GCP)
-- Docker and Docker Compose
-- GitHub Actions for CI/CD
-
-## Getting Started
-
-### Prerequisites
-- Python 3.10+
-- Node.js 18+
-- Docker and Docker Compose
-- GCP account with configured access
-
-### Local Development
-
-1. Clone the repository
 ```bash
-git clone https://github.com/your-org/leximentis.git
-cd leximentis
+npm install
+npm start            # local dev server
+npm run test:demos   # checks each demo engine against its answer key
+npm run record:demos # re-records the sample AI runs (needs an API key)
+npm run build
 ```
 
-2. Start the development environment
-```bash
-docker-compose up -d
-```
-
-3. Access the applications
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:8000
-- API Documentation: http://localhost:8000/docs
+Environment variables, booking setup and deployment notes are in [SETUP.md](SETUP.md).
 
 ## License
 
-Proprietary - All Rights Reserved
-
-## Links
-
-- [Corporate Website](https://www.leximentis.com/)
-- [Missouri Workers' Compensation](https://labor.mo.gov/DWC)
-- [Kansas Workers' Compensation](https://www.dol.ks.gov/WC/home)
+Proprietary. All rights reserved.
