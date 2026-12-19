@@ -44,7 +44,7 @@ const BookingCalendar = () => {
     };
   }, []);
 
-  // Initialize or re-initialize Calendly when contactInfo changes
+  // Only send optional contact details when the visitor requests the popup.
   useEffect(() => {
     if (!calendlyLoaded || !calendlyRef.current || !window.Calendly) return;
     
@@ -57,32 +57,12 @@ const BookingCalendar = () => {
       window.Calendly.initInlineWidget({
         url: calendlyUrl,
         parentElement: calendlyRef.current,
-        prefill: {
-          name: contactInfo.name,
-          email: contactInfo.email,
-          customAnswers: {
-            // Make sure these match your actual Calendly custom questions
-            a1: contactInfo.company,
-            a2: contactInfo.message
-          }
-        },
-        // Add Calendly hooks to debug any issues
-        callbacks: {
-          ready: () => {
-            console.log("Calendly widget is ready");
-          },
-          eventScheduled: (event) => {
-            console.log("Booking was scheduled", event);
-            // Log the email that should receive notifications
-            console.log("Notification should be sent to:", contactInfo.email || "default Calendly email");
-          }
-        }
       });
     } catch (error) {
       console.error("Error initializing inline widget:", error);
       setApiError("Failed to load the calendar. Please try again later.");
     }
-  }, [calendlyLoaded, contactInfo, calendlyUrl]);
+  }, [calendlyLoaded, calendlyUrl]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -109,12 +89,6 @@ const BookingCalendar = () => {
             utmMedium: 'Direct',
             utmCampaign: 'Booking'
           }
-        });
-        console.log("Calendly widget initialized with data:", {
-          name: contactInfo.name,
-          email: contactInfo.email,
-          company: contactInfo.company,
-          message: contactInfo.message
         });
       } catch (error) {
         console.error("Error initializing Calendly widget:", error);
@@ -187,12 +161,12 @@ const BookingCalendar = () => {
   return (
     <div className="bg-white dark:bg-gray-900 min-h-screen">
       {/* Hero Section with gradient background like other pages */}
-      <div className="bg-gradient-to-br from-accent-800 to-accent-900 dark:from-accent-800 dark:to-secondary-900 text-white py-20">
+      <div className="bg-gradient-to-br from-accent-800 to-accent-900 dark:from-accent-800 dark:to-secondary-900 text-white pt-32 pb-14">
         <div className="container mx-auto px-4 max-w-4xl">
           <div className="text-center">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">Book a Demo Call</h2>
+            <h1 className="text-4xl md:text-5xl font-bold mb-6">Book a Demo Call</h1>
             <p className="text-xl text-accent-100 mb-8 max-w-2xl mx-auto">
-              Schedule a personalized demo to see how our AI Workers Comp Assistant can transform your practice and reduce administrative burden.
+              Choose a time below or email <a className="underline text-white" href="mailto:lj.cox@leximentis.com">lj.cox@leximentis.com</a> about a role, collaboration or demo. Please leave out confidential case details.
             </p>
           </div>
         </div>
