@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#103c39">
+  <meta name="description" content="A sample workspace for exploring and researching the Whitcomb family tree.">
+  <title>The Whitcomb Family Archive</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./edition.css">
+  <link rel="stylesheet" href="./layout.css">
+  <link rel="icon" href="./seal.png" type="image/png">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="Archive home">
+      <img src="./seal.png" width="36" height="36" alt="">
+      <span class="brand-title">Whitcomb<span>Family Archive</span></span>
+    </a>
+    <div class="top-actions">
+      <button class="button outline" id="menu-open" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
+      <button class="button soft" id="search-open" aria-label="Find a person" hidden><span aria-hidden="true">⌕</span><span class="top-label">Find a person</span><span class="top-label-short" aria-hidden="true">Find</span><kbd>/</kbd></button>
+      <button class="button outline" id="lock" aria-label="Lock archive" hidden><span class="top-label">Lock archive</span><span class="top-label-short" aria-hidden="true">Lock</span></button>
+    </div>
+  </header>
+  <div class="shell" id="shell">
+    <nav id="nav" class="rail" aria-label="Archive navigation" hidden></nav>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <footer class="site-footer"><span>Whitcomb Family Archive</span><span id="footer-note">Fictional sample collection</span></footer>
+  <dialog id="search-dialog" aria-labelledby="search-title">
+    <div class="dialog-head"><h2 id="search-title">Find a person</h2><button class="button outline" data-action="close-search">Close</button></div>
+    <label class="sr-only" for="search-query">Name, year, or record ID</label>
+    <input class="input" id="search-query" placeholder="Name, year, or record ID…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

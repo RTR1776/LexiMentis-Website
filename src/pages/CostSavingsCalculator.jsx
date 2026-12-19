@@ -270,7 +270,7 @@ const CostSavingsCalculator = () => {
                   
                   <div className="bg-white dark:bg-secondary-700 p-4 rounded-lg shadow-sm border border-primary-100 dark:border-primary-900">
                     <div className="flex justify-between items-center mb-2">
-                      <h4 className="text-sm font-medium text-secondary-500 dark:text-neutral-400">Annual Savings</h4>
+                      <h4 className="text-sm font-medium text-secondary-500 dark:text-neutral-400">Estimated Annual Savings</h4>
                       <DollarSign className="h-4 w-4 text-primary-500" />
                     </div>
                     <p className="text-2xl font-bold text-primary-600 dark:text-primary-500">
@@ -337,9 +337,9 @@ const CostSavingsCalculator = () => {
           
           <div className="mt-16 max-w-3xl mx-auto text-center">
             <div className="bg-accent-50 dark:bg-accent-900/30 rounded-xl p-8 shadow-md border border-accent-100 dark:border-accent-900/50">
-              <h3 className="text-2xl font-bold text-secondary-900 dark:text-neutral-200 mb-3">Ready to See Your Actual Savings?</h3>
+              <h3 className="text-2xl font-bold text-secondary-900 dark:text-neutral-200 mb-3">Want to review your assumptions?</h3>
               <p className="text-lg text-secondary-600 dark:text-neutral-300 mb-6">
-                This calculator provides an estimate based on industry averages. Schedule a personalized demo to get an accurate analysis for your specific workflows.
+                This example uses hypothetical inputs. The estimated savings reflect paralegal time only and exclude software and implementation costs.
               </p>
               <div className="flex flex-col sm:flex-row justify-center gap-4">
                 <button 

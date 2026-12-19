@@ -1,0 +1,99 @@
+/* Navigation and layout refresh: grouped sidebar, person pickers, tree re-centering,
+   relationship names, tabbed research desk, compact queue, and richer family lists. */
+
+/* Sidebar */
+.nav-inner {position:sticky;top:18px}
+.nav-group+.nav-group {margin-top:16px}
+.nav-group .nav-label {margin:0 11px 4px}
+.rail a {padding:7px 11px;margin:1px 0}
+.rail a[aria-current=location] {background:none;box-shadow:none}
+.text-action.inline {display:inline;padding:0;font:inherit;font-weight:650;cursor:pointer}
+
+/* Person picker */
+.picker {display:grid;gap:6px;min-width:0}
+.picker-label {font-size:.85rem;font-weight:700}
+.picker-button {display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;width:100%;min-height:50px;text-align:left;padding:8px 12px;background:var(--white);border:1px solid var(--line-dark);border-radius:4px;color:var(--ink)}
+.picker-button:hover {border-color:var(--green)}
+.picker-button strong {font-weight:650}
+.picker-button small {color:var(--quiet);font-size:.82rem}
+.picker-change {margin-left:auto;color:var(--green);font-weight:700;font-size:.85rem;text-decoration:underline;text-underline-offset:3px}
+.research-person .picker {max-width:36rem}
+
+/* Relationships */
+.relationship-pickers {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:12px}
+.relationship-pickers .swap {margin-bottom:6px}
+.kinship-answer {font:clamp(1.3rem,2.4vw,1.9rem)/1.3 var(--serif);margin:24px 0 6px}
+.kinship-answer strong {color:var(--accent);font-weight:400}
+.path-title {font-size:1.3rem;margin-top:24px}
+
+/* Tree */
+.tree-hint {margin:-4px 0 10px}
+.tree-more,.tree-more-key {display:inline-grid;place-items:center;min-width:28px;height:22px;padding:0 6px;border-radius:999px;background:#e1e7d9;border:1px solid #b9c6b0;color:var(--green);font-size:.74rem;font-weight:700;text-decoration:none;line-height:1}
+.tree-node > .tree-more {margin-left:8px;flex:none}
+.tree-more:hover {background:#cfdccb}
+.tree-card small.muted {display:block}
+.tree-partner {display:block;color:var(--quiet);font-size:.74rem;line-height:1.3}
+.tree-profile {display:inline-block;margin-top:2px;font-size:.74rem;font-weight:500 !important;color:var(--quiet)}
+.relation-inline {color:var(--accent)}
+.tree-family {margin-top:15px}
+
+/* Profile */
+.profile-heading {margin-bottom:18px}
+.profile-heading .muted {margin-bottom:.5rem}
+.relation-line {display:inline-block;margin:0;padding:4px 11px;background:#f1e7d7;color:#6e4428;border-radius:999px;font-weight:650;font-size:.9rem}
+.profile-actions {margin-bottom:17px}
+.family-group+.family-group {border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.family-group h3 {font:700 .72rem/1.4 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--quiet);margin:0 0 4px}
+.family-list {list-style:none;margin:0;padding:0}
+.family-list li {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 10px;padding:4px 0}
+.family-list li a {font-weight:650}
+.family-list small {color:var(--quiet);font-size:.8rem}
+
+/* Research desk */
+.research-columns {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:15px;align-items:start}
+.tabs {display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line-dark);margin-bottom:12px}
+.tabs button {border:0;background:none;padding:10px 12px;font-weight:650;color:var(--quiet);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button:hover {color:var(--ink)}
+.tabs button[aria-selected=true] {color:var(--green);border-bottom-color:var(--green)}
+.tab-count {display:inline-block;min-width:1.5em;padding:0 5px;border-radius:999px;background:#e1e7d9;font-size:.74rem;text-align:center}
+.tab-panel > .panel > h2:first-child {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Research queue */
+.queue-panel > .hint:first-child {margin-bottom:4px}
+.queue-item {border-top:1px solid var(--line);padding:12px 0}
+.queue-head {display:flex;justify-content:space-between;align-items:flex-start;gap:8px 16px;flex-wrap:wrap}
+.queue-main {min-width:0;flex:1 1 260px}
+.queue-title {margin:0;font-size:1rem}
+.queue-meta {margin:2px 0 0;color:var(--quiet);font-size:.84rem}
+.queue-side {display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:flex-end}
+.queue-item .evidence-editor {border-top:0;padding-top:4px}
+.queue-item summary,.queue-details {font-size:.88rem}
+.queue-details {margin-top:4px}
+.queue-details ul {margin:6px 0}
+.queue-item .family-answer {margin:6px 0}
+
+@media (max-width:900px) {
+  .research-columns {grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:670px) {
+  .nav-inner {position:static}
+  .rail.menu-expanded {display:block;padding:6px 12px 10px}
+  .rail.menu-expanded .nav-group {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6px}
+  .rail.menu-expanded .nav-label {display:block;grid-column:1/-1;margin:8px 0 2px}
+  .rail.menu-expanded .nav-group+.nav-group {margin-top:4px}
+  .relationship-pickers {grid-template-columns:minmax(0,1fr)}
+  .relationship-pickers .swap {justify-self:start;margin:0}
+  .queue-side {justify-content:flex-start}
+  /* The tree reads top to bottom on a phone instead of scrolling sideways. */
+  .tree-board {padding:8px}
+  .tree-in {width:auto;min-width:0;padding:4px}
+  .tree-node {flex-wrap:wrap}
+  .tree-node .branches {flex-basis:100%;margin-left:16px}
+  .branches > .tree-node {padding:6px 0 0 16px}
+  .branches > .tree-node::before {top:40px;width:16px}
+  .branches > .tree-node::after,.branches > .tree-node:first-child::after {top:0;bottom:0}
+  .branches > .tree-node:last-child::after {bottom:auto;height:40px}
+  .tree-card {width:auto;flex:1 1 0;min-width:0}
+  .tree-card:has(+ .branches)::after {display:none}
+}
+#lock{display:none!important}

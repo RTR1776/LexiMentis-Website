@@ -11,6 +11,7 @@ const Header = ({ scrolled }) => {
   
   const navItems = [
     { name: 'Home', path: '/' },
+    { name: 'Portfolio', path: '/portfolio' },
     { name: 'How It Works', path: '/how-it-works' },
     { name: 'Demo', path: '/demo' },
     { name: 'Cost Calculator', path: '/calculator' },
@@ -26,21 +27,21 @@ const Header = ({ scrolled }) => {
             ? 'bg-secondary-800 shadow-md shadow-secondary-900/20 py-2' 
             : 'bg-white shadow-md py-2'
           : darkMode 
-            ? 'bg-transparent py-4' 
-            : 'bg-transparent py-4'
+            ? 'bg-secondary-800 py-4'
+            : 'bg-white py-4'
       }`}
     >
       <div className="container-custom flex items-center justify-between">
         <Logo size="md" />
         
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex space-x-8">
+        <nav className="hidden xl:flex space-x-5">
           {navItems.map((item) => (
             <NavLink
               key={item.name}
               to={item.path}
               className={({ isActive }) =>
-                `text-lg font-semibold transition-colors hover:text-primary-600 ${
+                `text-base font-semibold transition-colors hover:text-primary-600 ${
                   isActive 
                     ? 'text-primary-600 font-bold' 
                     : darkMode 
@@ -55,7 +56,7 @@ const Header = ({ scrolled }) => {
           ))}
         </nav>
         
-        <div className="hidden md:flex items-center space-x-4">
+        <div className="hidden xl:flex items-center space-x-4">
           <button
             onClick={toggleDarkMode}
             className={`p-2 rounded-full transition-colors ${
@@ -74,7 +75,7 @@ const Header = ({ scrolled }) => {
         </div>
         
         {/* Mobile Menu Button */}
-        <div className="md:hidden flex items-center space-x-2">
+        <div className="xl:hidden flex items-center space-x-2">
           <button
             onClick={toggleDarkMode}
             className={`p-1.5 rounded-full transition-colors ${
@@ -88,6 +89,8 @@ const Header = ({ scrolled }) => {
           </button>
 
           <button
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
             type="button"
             className={darkMode ? "text-white" : "text-secondary-800"}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -103,7 +106,7 @@ const Header = ({ scrolled }) => {
       
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className={`md:hidden ${darkMode ? 'bg-secondary-800' : 'bg-white'} shadow-lg absolute w-full`}>
+        <div className={`xl:hidden ${darkMode ? 'bg-secondary-800' : 'bg-white'} shadow-lg absolute w-full max-h-[80vh] overflow-y-auto`}>
           <div className="px-4 pt-2 pb-4 space-y-1">
             {navItems.map((item) => (
               <NavLink

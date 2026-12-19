@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Calendar, Clock, ArrowRight, Check, CalendarDays } from 'lucide-react';
+import { CalendarDays } from 'lucide-react';
 import { getCalendlyUrl } from '../utils/env';
 
 const BookingCalendar = () => {

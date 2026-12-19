@@ -1,0 +1,3 @@
+:HL["/showcase/franklin/_next/static/chunks/9747e63d229e3ecc.css","style"]
+:HC["/",""]
+0:{"buildId":"INlZOHVd1kpQyyJWU-5Tk","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":true},"staleTime":300}

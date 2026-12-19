@@ -1,29 +1,19 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import './leximentis-landing.css';
 import { TAGLINE } from '../../constants/taglines';
 import { useTheme } from '../../context/ThemeContext';
-import Logo from '../layout/Logo';
-// Make sure the path is correct - this is likely the issue
 import Tagline from '../common/Tagline';
 
 const LexiMentisLanding = () => {
-  const [mounted, setMounted] = useState(false);
   const { darkMode } = useTheme();
-
-  useEffect(() => {
-    setMounted(true);
-    return () => {
-      setMounted(false);
-    };
-  }, []);
 
   return (
     <div className="relative w-full h-screen bg-gray-50 dark:bg-gray-900 overflow-hidden flex flex-col items-center justify-center">
       <div className="w-full animate-fadeIn -mt-16">
         <div className="mx-auto max-w-4xl px-4 flex flex-col items-center">
           {/* Logo container */}
-          <div className="mb-8" style={{ width: '900px', maxWidth: '100%', margin: '0 auto', transform: 'translateX(55px)' }}>
+          <div className="mb-8" style={{ width: '900px', maxWidth: '100%', margin: '0 auto' }}>
             <img 
               src="/LexiMentis-Logo.svg" 
               alt="LexiMentis Logo" 
@@ -32,7 +22,7 @@ const LexiMentisLanding = () => {
           </div>
           
           {/* Use a simple fallback if Tagline fails to load */}
-          <div style={{ transform: 'translateX(55px)' }}>
+          <div className="mx-auto max-w-full">
             {typeof Tagline === 'function' ? (
               <div className="w-full overflow-hidden mb-6 sm:mb-8">
                 <Tagline variant="default" />
@@ -44,15 +34,16 @@ const LexiMentisLanding = () => {
             )}
             
             {/* CTA Button */}
-            <div className="flex justify-center">
+            <div className="flex flex-wrap items-center justify-center gap-5">
               <Link 
-                to="/how-it-works"
+                to="/portfolio"
                 className="bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 
                           text-white font-semibold py-3 px-8 sm:py-4 sm:px-16 rounded-lg transition-all duration-300 
                           shadow-lg text-base sm:text-lg hover:shadow-xl"
               >
-                Learn More
+                View Portfolio
               </Link>
+              <Link to="/how-it-works" className="font-semibold underline underline-offset-4">How It Works</Link>
             </div>
           </div>
         </div>

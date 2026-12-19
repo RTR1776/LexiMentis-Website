@@ -16,6 +16,16 @@ const AIDemo = () => {
   const [showLimitWarning, setShowLimitWarning] = useState(false);
   const apiUrl = getApiUrl();
 
+  if (process.env.NODE_ENV === 'production' && !apiUrl.startsWith('https://')) {
+    return (
+      <section className="mx-auto max-w-2xl px-6 py-36">
+        <h1 className="text-4xl mb-5">Legal technology demo</h1>
+        <p className="mb-6">Live legal chat is unavailable. Explore Defense Case Lens with a fictional case, preloaded summaries and editable party roles. Please keep confidential information out of the demo.</p>
+        <Link className="btn btn-primary" to="/portfolio#case-lens">View Defense Case Lens</Link>
+      </section>
+    );
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     

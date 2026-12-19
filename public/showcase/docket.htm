@@ -1,0 +1,797 @@
+<title>Ridgeline Morning Docket</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one 46rem docket column read top-down on a phone at 6 a.m. Summary first (three
+   moves, cash check), then the full docket grouped by due date, each entry opening to its
+   source clause. Document text is set in serif; the brief's own words in sans. */
+:root {
+  --paper: #f4f6f8;
+  --sheet: #ffffff;
+  --ink: #18212e;
+  --ink-2: #4a5566;
+  --rule: #d9dfe7;
+  --accent: #1f56c9;
+  --accent-soft: #e6eefc;
+  --now: #c2361f;
+  --now-soft: #fbe9e5;
+  --week: #b26b00;
+  --week-soft: #fbf1df;
+  --soon: #4a6a8f;
+  --later: #8a95a5;
+  --good: #1d7a4a;
+  --quote-bg: #f7f8fa;
+  --display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --doc: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f141b; --sheet: #161d27; --ink: #e6ebf2; --ink-2: #a3aebd; --rule: #2a3442;
+    --accent: #7aa5ff; --accent-soft: #1b2a45; --now: #ff7a62; --now-soft: #3a1d18;
+    --week: #f0a83a; --week-soft: #33270f; --soon: #8fb0d6; --later: #6f7b8c; --good: #5bc78d;
+    --quote-bg: #121820; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f141b; --sheet: #161d27; --ink: #e6ebf2; --ink-2: #a3aebd; --rule: #2a3442;
+  --accent: #7aa5ff; --accent-soft: #1b2a45; --now: #ff7a62; --now-soft: #3a1d18;
+  --week: #f0a83a; --week-soft: #33270f; --soon: #8fb0d6; --later: #6f7b8c; --good: #5bc78d;
+  --quote-bg: #121820; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: 1rem; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 1.5rem 3rem;
+}
+.wrap { max-width: 46rem; margin: 0 auto; display: grid; gap: 2.25rem; }
+h1, h2, h3 { font-family: var(--display); font-stretch: 85%; text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: 1.35rem; font-weight: 700; }
+h3 { font-size: 1.05rem; font-weight: 700; font-stretch: 90%; }
+p { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-2); }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
+/* Masthead */
+.mast { display: grid; gap: 0.6rem; padding-bottom: 1.25rem; border-bottom: 2px solid var(--ink); }
+.mast .meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.92rem; color: var(--ink-2); }
+.tally { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
+.tally span { font-family: var(--mono); font-size: 0.78rem; padding: 0.2rem 0.55rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--sheet); }
+.tally .ok { color: var(--good); border-color: currentColor; }
+.lede { font-size: 1.08rem; max-width: 40rem; }
+.lede strong { font-weight: 700; }
+
+/* Three moves */
+.moves { display: grid; gap: 0.75rem; counter-reset: move; }
+.move { display: grid; grid-template-columns: 2.2rem 1fr; gap: 0.25rem 0.75rem; padding: 1rem 1.1rem; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; }
+.move::before { counter-increment: move; content: counter(move); grid-row: span 4; font-family: var(--display); font-weight: 800; font-size: 1.9rem; line-height: 1; color: var(--accent); }
+.move .val { font-family: var(--mono); font-size: 0.85rem; color: var(--ink-2); }
+.move .act { font-weight: 600; }
+.move .chain { font-size: 0.88rem; color: var(--ink-2); }
+.move a { font-size: 0.88rem; }
+
+/* Cash check */
+.cash { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 1.1rem; display: grid; gap: 0.9rem; }
+.ledger { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 1rem; font-size: 0.95rem; }
+.ledger .num { text-align: right; }
+.ledger .total { border-top: 1px solid var(--rule); padding-top: 0.35rem; font-weight: 700; }
+.ledger .neg { color: var(--now); }
+.verdict { padding: 0.7rem 0.85rem; border-radius: 8px; font-size: 0.95rem; }
+.verdict.bad { background: var(--now-soft); }
+.verdict.good { background: var(--accent-soft); }
+
+/* Docket */
+.group { display: grid; gap: 0.6rem; }
+.group > .eyebrow { padding-bottom: 0.35rem; border-bottom: 1px solid var(--rule); }
+.entry { background: var(--sheet); border: 1px solid var(--rule); border-left: 4px solid var(--later); border-radius: 8px; }
+.entry.u-now { border-left-color: var(--now); }
+.entry.u-week { border-left-color: var(--week); }
+.entry.u-soon { border-left-color: var(--soon); }
+.entry.u-pro { border-left-color: var(--accent); }
+.entry summary { list-style: none; cursor: pointer; padding: 0.85rem 1rem; display: grid; grid-template-columns: 6.6rem 1fr auto; gap: 0.15rem 0.9rem; align-items: start; }
+.entry summary::-webkit-details-marker { display: none; }
+.when { font-family: var(--mono); font-size: 0.82rem; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.when b { display: block; font-weight: 500; color: var(--ink); }
+.when span { color: var(--ink-2); }
+.u-now .when span { color: var(--now); font-weight: 500; }
+.u-week .when span { color: var(--week); }
+.what { min-width: 0; display: grid; gap: 0.2rem; }
+.what .cons { font-size: 0.9rem; color: var(--ink-2); }
+.amt { font-family: var(--mono); font-size: 0.9rem; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.chip { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.1rem 0.45rem; border-radius: 4px; background: var(--quote-bg); color: var(--ink-2); border: 1px solid var(--rule); }
+.chip.new { background: var(--accent); color: var(--sheet); border-color: var(--accent); }
+.chip.warn { background: var(--week-soft); color: var(--week); border-color: transparent; }
+.entry summary .more { grid-column: 2 / -1; font-size: 0.82rem; color: var(--accent); }
+.entry[open] summary .more::after { content: " (hide)"; }
+.body { padding: 0 1rem 1rem; display: grid; gap: 0.9rem; }
+.body .row { display: grid; gap: 0.25rem; }
+blockquote { margin: 0; padding: 0.75rem 0.9rem; background: var(--quote-bg); border: 1px solid var(--rule); border-radius: 6px; font-family: var(--doc); font-size: 1.02rem; line-height: 1.5; }
+.cite { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 0.2rem 0.75rem; }
+.cite .check { color: var(--good); }
+.rule-line { font-size: 0.9rem; }
+.draft { border: 1px dashed var(--rule); border-radius: 6px; padding: 0.75rem 0.9rem; display: grid; gap: 0.5rem; }
+.draft pre { margin: 0; white-space: pre-wrap; font-family: var(--body); font-size: 0.92rem; }
+.draft .hdr { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-2); overflow-wrap: anywhere; }
+.btnrow { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+button { font: 600 0.88rem var(--body); padding: 0.45rem 0.9rem; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--sheet); cursor: pointer; }
+button.ghost { background: transparent; color: var(--accent); }
+.btnrow .note { font-size: 0.78rem; color: var(--ink-2); }
+.pro-note { font-size: 0.92rem; padding: 0.7rem 0.85rem; background: var(--accent-soft); border-radius: 6px; }
+
+/* Pulse */
+.pulse { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+.panel { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 1rem 1.1rem; display: grid; gap: 0.6rem; align-content: start; min-width: 0; }
+.list { display: grid; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
+.list li { display: grid; grid-template-columns: 6rem 1fr auto; gap: 0.5rem; font-size: 0.92rem; align-items: baseline; }
+.list li.ar { grid-template-columns: 1fr auto; }
+.list .tag { font-size: 0.8rem; color: var(--ink-2); }
+.list .num { white-space: nowrap; }
+.list .late { color: var(--now); }
+
+/* Ignored + method */
+details.quiet summary { cursor: pointer; font-size: 0.92rem; color: var(--ink-2); }
+.ignored { margin: 0.6rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; font-size: 0.9rem; }
+.ignored li { display: grid; gap: 0.1rem; }
+.method { font-size: 0.9rem; color: var(--ink-2); display: grid; gap: 0.6rem; border-top: 2px solid var(--ink); padding-top: 1rem; }
+.method ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.3rem; }
+
+@media (max-width: 34rem) {
+  .entry summary { grid-template-columns: 1fr auto; }
+  .entry summary .when { grid-column: 1 / -1; display: flex; gap: 0.6rem; }
+  .entry summary .when b { display: inline; }
+  .entry summary .more { grid-column: 1 / -1; }
+  .list li { grid-template-columns: 5.6rem 1fr; }
+  .list li .tag { grid-column: 2; }
+}
+@media (prefers-reduced-motion: no-preference) { button { transition: filter .15s; } button:hover { filter: brightness(1.1); } }
+</style>
+
+
+<main class="wrap">
+  <header class="mast">
+    <span class="eyebrow">Morning docket · Ridgeline Heating &amp; Air LLC</span>
+    <h1>Good morning, Dana.</h1>
+    <div class="meta">
+      <span>Wednesday, October 14, 2026</span>
+      <span>Prepared 6:00 a.m.</span>
+    </div>
+    <p class="lede">I read <strong>14 emails and attachments</strong> and found
+      <strong>11 things you owe someone by a date</strong>. About
+      <strong>$68,750</strong> rides on the ones due in the next 30 days.</p>
+    <div class="tally">
+      <span>13 threads read</span>
+      <span class="ok">11 of 11 checked against the source</span>
+      <span>2 new overnight</span>
+      <span>3 ignored</span>
+    </div>
+  </header>
+
+  <section class="moves" aria-labelledby="h-moves">
+    <h2 id="h-moves">Do these three first</h2>
+    <article class="move">
+      <h3>Sign general liability renewal so coverage doesn&#39;t lapse</h3>
+      <p class="val">
+Unlocks $38,400 · due Thu, Oct 22
+      </p>
+      <p class="act">Sign and return the renewal application to Gary.</p>
+      <a href="#item-gl-renewal">See the source and the draft</a>
+    </article>
+    <article class="move">
+      <h3>Marcus Webb: furnace still failing, threatening complaint</h3>
+      <p class="val">
+$6,800 · due Fri, Oct 16
+      </p>
+      <p class="act">Call Marcus this morning and get your most senior tech out before Friday.</p>
+      <a href="#item-webb-furnace">See the source and the draft</a>
+    </article>
+    <article class="move">
+      <h3>Protect your lien rights on Gibson Builders invoice 1093</h3>
+      <p class="val">
+$12,850 · deadline set by state law      </p>
+      <p class="act">Call a construction attorney this week about your lien deadline, and send Rob a dated payment request.</p>
+      <a href="#item-gibson-lien">See the source and the draft</a>
+    </article>
+  </section>
+
+  <section class="cash" aria-labelledby="h-cash">
+    <div>
+      <span class="eyebrow">Cash check · from QuickBooks</span>
+      <h2 id="h-cash">Can you take the 2% early-pay discount?</h2>
+    </div>
+    <div class="ledger">
+      <span>Operating account this morning</span><span class="num">$21,480</span>
+      <span>Payroll (7 employees), Fri, Oct 16</span><span class="num">−$9,800</span>
+      <span>Pay Plains HVAC early by Fri, Oct 16</span><span class="num">−$18,277</span>
+      <span class="total">Left in the account</span><span class="num total neg">−$6,597</span>
+    </div>
+    <p class="verdict bad"><strong>Not unless Gibson pays first.</strong> The discount saves $373, but paying early would leave you short for Friday's payroll. Pay the full $18,650 by Thu, Nov 5 instead.</p>
+  </section>
+
+  <section class="group" aria-labelledby="h-docket">
+    <h2 id="h-docket">The full docket</h2>
+    <p class="muted">Sorted by due date. Open any entry to see the exact clause it came from and how the date was set.</p>
+  </section>
+  <section class="group">
+    <span class="eyebrow">This week · 3</span>
+<details class="entry u-now" id="item-webb-furnace">
+  <summary>
+    <div class="when">
+<b>Fri, Oct 16</b><span>In 2 days</span>    </div>
+    <div class="what">
+      <h3>Marcus Webb: furnace still failing, threatening complaint</h3>
+      <p class="cons">Public complaint and a refund demand. He has written twice and nobody has called back.</p>
+      <div class="chips">
+        <span class="chip">Customer</span>
+<span class="chip new">New overnight</span><span class="chip warn">Not on today's schedule</span>      </div>
+    </div>
+    <div class="amt">$6,800</div>
+    <span class="more">Source, rule and next step</span>
+  </summary>
+  <div class="body">
+    <div class="row">
+      <span class="eyebrow">What the document says</span>
+      <blockquote>If this isn&#39;t fixed by Friday I&#39;m filing a complaint with the BBB and talking to my attorney about getting my $6,800 back.</blockquote>
+      <div class="cite">
+        <span>Email from Marcus Webb</span>
+        <span>Tue, Oct 13</span>
+        <span class="check">✓ quote matched word for word</span>
+      </div>
+    </div>
+    <div class="row rule-line">
+      <span class="eyebrow">How the date was set</span>
+      <p>
+Computed: &#39;by Friday&#39; in a message sent Tue Oct 13 = <span class="num">Friday, October 16, 2026</span>.
+<br><span class="muted">Refund he&#39;s asking for: $6,800 (6800).</span>      </p>
+    </div>
+    <div class="row">
+      <span class="eyebrow">Next step</span>
+      <p>Call Marcus this morning and get your most senior tech out before Friday.</p>
+    </div>
+    <div class="draft">
+      <div class="hdr">To: Marcus Webb &lt;mwebb88@mail.example&gt;<br>Subject: RE: Furnace still not working right</div>
+      <pre id="draft-webb-furnace">Marcus,
+
+I&#39;m sorry. You should have heard back from us days ago, and that&#39;s on me. I&#39;m going to call you this morning, and I&#39;ll have our lead technician out to your house before Friday to find the cause of the short-cycling and fix it.
+
+Dana Reyes
+Owner, Ridgeline Heating &amp; Air</pre>
+      <div class="btnrow">
+        <button type="button" data-copy="draft-webb-furnace">Copy draft</button>
+        <span class="note">Nothing is sent without your OK.</span>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="entry u-now" id="item-plains-discount">
+  <summary>
+    <div class="when">
+<b>Fri, Oct 16</b><span>In 2 days</span>    </div>
+    <div class="what">
+      <h3>Early-pay discount on Plains HVAC invoice 44871</h3>
+      <p class="cons">You pay full price instead of taking the 2% discount.</p>
+      <div class="chips">
+        <span class="chip">Money</span>
+<span class="chip warn">Cash check fails</span>      </div>
+    </div>
+    <div class="amt">$373</div>
+    <span class="more">Source, rule and next step</span>
+  </summary>
+  <div class="body">
+    <div class="row">
+      <span class="eyebrow">What the document says</span>
+      <blockquote>A 2% discount applies if payment is received within 10 days of invoice date; full balance due within 30 days of invoice date.</blockquote>
+      <div class="cite">
+        <span>INV-44871.pdf</span>
+        <span>Tue, Oct 6</span>
+        <span class="check">✓ quote matched word for word</span>
+      </div>
+    </div>
+    <div class="row rule-line">
+      <span class="eyebrow">How the date was set</span>
+      <p>
+Computed: 10 days after Oct 6, 2026 = <span class="num">Friday, October 16, 2026</span>.
+<br><span class="muted">Discount you&#39;d give up: $373 (18650 * 0.02).</span>      </p>
+    </div>
+    <p class="rule-line">See the cash check above: taking this discount leaves −$6,597 after Friday's payroll.</p>
+    <div class="row">
+      <span class="eyebrow">Next step</span>
+      <p>Only take it if the cash check below says you can.</p>
+    </div>
+  </div>
+</details>
+<details class="entry u-week" id="item-paylane-dispute">
+  <summary>
+    <div class="when">
+<b>Wed, Oct 21</b><span>In 7 days</span>    </div>
+    <div class="what">
+      <h3>Card dispute: J. Albright, $1,240</h3>
+      <p class="cons">The dispute is decided against you automatically and the money plus a $15 fee is pulled from your balance.</p>
+      <div class="chips">
+        <span class="chip">Money</span>
+      </div>
+    </div>
+    <div class="amt">$1,255</div>
+    <span class="more">Source, rule and next step</span>
+  </summary>
+  <div class="body">
+    <div class="row">
+      <span class="eyebrow">What the document says</span>
+      <blockquote>Respond by October 21, 2026 to contest this dispute.</blockquote>
+      <div class="cite">
+        <span>Email from PayLane Disputes</span>
+        <span>Sun, Oct 11</span>
+        <span class="check">✓ quote matched word for word</span>
+      </div>
+    </div>
+    <div class="row rule-line">
+      <span class="eyebrow">How the date was set</span>
+      <p>
+Written in the document: <span class="num">Wednesday, October 21, 2026</span>.<br><span class="muted">Charge plus dispute fee: $1,255 (1240 + 15).</span>      </p>
+    </div>
+    <div class="row">
+      <span class="eyebrow">Next step</span>
+      <p>Pull the signed September 12 work order and the tech&#39;s notes, then submit a response.</p>
+    </div>
+    <div class="draft">
+      <div class="hdr">To: PayLane dispute response<br>Subject: Dispute response - Payment pl_7Hq2Kd</div>
+      <pre id="draft-paylane-dispute">Ridgeline Heating &amp; Air performed an AC tune-up and capacitor replacement for J. Albright on September 12, 2026. The service was completed and the customer signed the work order on site. Attached: signed work order, invoice, and technician service notes from that visit.</pre>
+      <div class="btnrow">
+        <button type="button" data-copy="draft-paylane-dispute">Copy draft</button>
+        <span class="note">Nothing is sent without your OK.</span>
+      </div>
+    </div>
+  </div>
+</details>
+  </section>
+  <section class="group">
+    <span class="eyebrow">Next 30 days · 6</span>
+<details class="entry u-week" id="item-gl-renewal">
+  <summary>
+    <div class="when">
+<b>Thu, Oct 22</b><span>In 8 days</span>    </div>
+    <div class="what">
+      <h3>Sign general liability renewal so coverage doesn&#39;t lapse</h3>
+      <p class="cons">Liability coverage lapses October 31, and you can&#39;t produce a current certificate for any GC.</p>
+      <div class="chips">
+        <span class="chip">Insurance</span>
+      </div>
+    </div>
+    <div class="amt"></div>
+    <span class="more">Source, rule and next step</span>
+  </summary>
+  <div class="body">
+    <div class="row">
+      <span class="eyebrow">What the document says</span>
+      <blockquote>Please return the signed renewal application by October 22 so we can bind coverage before expiration.</blockquote>
+      <div class="cite">
+        <span>Email from Gary Lindqvist</span>
+        <span>Sun, Sep 20</span>
+        <span class="check">✓ quote matched word for word</span>
+      </div>
+    </div>
+    <div class="row rule-line">
+      <span class="eyebrow">How the date was set</span>
+      <p>
+Written in the document: <span class="num">Thursday, October 22, 2026</span>.      </p>
+    </div>
+    <p class="rule-line"><strong>This unlocks:</strong> <a href="#item-halvorsen-coi">Halvorsen is holding Draw #3 until it gets a new insurance certificate</a> ($38,400).</p>
+    <div class="row">
+      <span class="eyebrow">Next step</span>
+      <p>Sign and return the renewal application to Gary.</p>
+    </div>
+    <div class="draft">
+      <div class="hdr">To: Gary Lindqvist &lt;gary@lindqvistinsurance.example&gt;<br>Subject: RE: GL renewal quote - Ridgeline Heating &amp; Air</div>
+      <pre id="draft-gl-renewal">Gary,
+
+Signed renewal application attached. As soon as it&#39;s bound, please send an updated certificate to Halvorsen Construction (ap@halvorsenconstruction.example) naming them as additional insured. They&#39;re holding a draw until they have it.
+
+Thanks,
+Dana</pre>
+      <div class="btnrow">
+        <button type="button" data-copy="draft-gl-renewal">Copy draft</button>
+        <span class="note">Nothing is sent without your OK.</span>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="entry u-week" id="item-halvorsen-coi">
+  <summary>
+    <div class="when">
+<b>Fri, Oct 23</b><span>In 9 days</span>    </div>
+    <div class="what">
+      <h3>Halvorsen is holding Draw #3 until it gets a new insurance certificate</h3>
+      <p class="cons">Draw #3 stays on hold until a current certificate naming Halvorsen as additional insured is on file.</p>
+      <div class="chips">
+        <span class="chip">Insurance</span>
+<span class="chip new">New overnight</span><span class="chip warn">Waiting on insurance renewal</span>      </div>
+    </div>
+    <div class="amt">$38,400</div>
+    <span class="more">Source, rule and next step</span>
+  </summary>
+  <div class="body">
+    <div class="row">
+      <span class="eyebrow">What the document says</span>
+      <blockquote>Please send the updated certificate by October 23.</blockquote>
+      <div class="cite">
+        <span>Email from Halvorsen Construction AP</span>
+        <span>Tue, Oct 13</span>
+        <span class="check">✓ quote matched word for word</span>
+      </div>
+    </div>
+    <div class="row rule-line">
+      <span class="eyebrow">How the date was set</span>
+      <p>
+Written in the document: <span class="num">Friday, October 23, 2026</span>.<br><span class="muted">Draw #3 on hold: $38,400 (from the books, invoice Draw #3).</span>      </p>
+    </div>
+    <p class="rule-line"><strong>Do this first:</strong> <a href="#item-gl-renewal">Sign general liability renewal so coverage doesn&#39;t lapse</a> (due Thu, Oct 22).</p>
+    <div class="row">
+      <span class="eyebrow">Next step</span>
+      <p>Get the liability renewal bound first. Then Gary can send Halvorsen the new certificate the same day.</p>
+    </div>
+    <div class="draft">
+      <div class="hdr">To: Halvorsen Construction AP &lt;ap@halvorsenconstruction.example&gt;<br>Subject: RE: Certificate of insurance needed - Draw #3</div>
+      <pre id="draft-halvorsen-coi">Hello,
+
+Thanks for the heads-up. Our general liability renewal is being bound now, and our agent, Gary Lindqvist, will send the updated certificate naming Halvorsen Construction as additional insured before October 23.
+
+Dana Reyes
+Ridgeline Heating &amp; Air</pre>
+      <div class="btnrow">
+        <button type="button" data-copy="draft-halvorsen-coi">Copy draft</button>
+        <span class="note">Nothing is sent without your OK.</span>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="entry u-soon" id="item-sales-tax-q3">
+  <summary>
+    <div class="when">
+<b>Wed, Oct 28</b><span>In 14 days</span>    </div>
+    <div class="what">
+      <h3>State says your Q3 sales tax return wasn&#39;t received</h3>
+      <p class="cons">Penalty and interest get assessed on your Q3 sales tax.</p>
+      <div class="chips">
+        <span class="chip">Government</span>
+      </div>
+    </div>
+    <div class="amt"></div>
+    <span class="more">Source, rule and next step</span>
+  </summary>
+  <div class="body">
+    <div class="row">
+      <span class="eyebrow">What the document says</span>
+      <blockquote>To avoid assessment of penalty and interest, file the return and remit any tax due within 21 days of the date of this notice.</blockquote>
+      <div class="cite">
+        <span>Notice_NF-2026-118403.pdf</span>
+        <span>Fri, Oct 9</span>
+        <span class="check">✓ quote matched word for word</span>
+      </div>
+    </div>
+    <div class="row rule-line">
+      <span class="eyebrow">How the date was set</span>
+      <p>
+Computed: 21 days after Oct 7, 2026 = <span class="num">Wednesday, October 28, 2026</span>.
+      </p>
+    </div>
+    <div class="row">
+      <span class="eyebrow">Next step</span>
+      <p>Confirm with your bookkeeper whether the Q3 return went in. If not, file it before the deadline.</p>
+    </div>
+    <div class="draft">
+      <div class="hdr">To: Your bookkeeper<br>Subject: Q3 sales tax - state notice NF-2026-118403</div>
+      <pre id="draft-sales-tax-q3">Hi,
+
+The Department of Revenue sent a notice (NF-2026-118403, dated October 7) saying our Q3 sales tax return wasn&#39;t received. Can you confirm whether it was filed? If it wasn&#39;t, we need to file and pay within 21 days of the notice date. Copy attached.
+
+Thanks,
+Dana</pre>
+      <div class="btnrow">
+        <button type="button" data-copy="draft-sales-tax-q3">Copy draft</button>
+        <span class="note">Nothing is sent without your OK.</span>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="entry u-soon" id="item-plains-price-increase">
+  <summary>
+    <div class="when">
+<b>Sat, Oct 31</b><span>In 17 days</span>    </div>
+    <div class="what">
+      <h3>Supplier price increase: lock in current pricing</h3>
+      <p class="cons">Equipment and refrigerant cost 8% more on orders after November 1.</p>
+      <div class="chips">
+        <span class="chip">Money</span>
+      </div>
+    </div>
+    <div class="amt"></div>
+    <span class="more">Source, rule and next step</span>
+  </summary>
+  <div class="body">
+    <div class="row">
+      <span class="eyebrow">What the document says</span>
+      <blockquote>Orders placed on or before October 31, 2026 will be honored at current pricing.</blockquote>
+      <div class="cite">
+        <span>Email from Plains HVAC Supply</span>
+        <span>Mon, Oct 12</span>
+        <span class="check">✓ quote matched word for word</span>
+      </div>
+    </div>
+    <div class="row rule-line">
+      <span class="eyebrow">How the date was set</span>
+      <p>
+Written in the document: <span class="num">Saturday, October 31, 2026</span>.      </p>
+    </div>
+    <div class="row">
+      <span class="eyebrow">Next step</span>
+      <p>Pre-order equipment for jobs you&#39;ve already booked, if cash allows.</p>
+    </div>
+  </div>
+</details>
+<details class="entry u-soon" id="item-lease-renewal">
+  <summary>
+    <div class="when">
+<b>Mon, Nov 2</b><span>In 19 days</span>    </div>
+    <div class="what">
+      <h3>Shop lease auto-renews for 3 years unless you give notice</h3>
+      <p class="cons">You&#39;re locked in for 3 more years at 6% higher rent, with no room to renegotiate.</p>
+      <div class="chips">
+        <span class="chip">Contract</span>
+      </div>
+    </div>
+    <div class="amt">$9,072</div>
+    <span class="more">Source, rule and next step</span>
+  </summary>
+  <div class="body">
+    <div class="row">
+      <span class="eyebrow">What the document says</span>
+      <blockquote>This Lease shall automatically renew for one (1) additional term of three (3) years unless Tenant delivers written notice of non-renewal to Landlord not less than ninety (90) days prior to the expiration of the Initial Term.</blockquote>
+      <div class="cite">
+        <span>Lease_1840_Industrial_Pkwy_EXECUTED.pdf</span>
+        <span>Wed, Sep 2</span>
+        <span class="check">✓ quote matched word for word</span>
+      </div>
+    </div>
+    <div class="row rule-line">
+      <span class="eyebrow">How the date was set</span>
+      <p>
+Computed: 90 days before Jan 31, 2027 = <span class="num">Monday, November 2, 2026</span>.
+<br><span class="muted">Added rent over the 3-year renewal: $9,072 (4200 * 0.06 * 12 * 3).</span>      </p>
+    </div>
+    <div class="row">
+      <span class="eyebrow">Next step</span>
+      <p>Decide whether to renew as-is. If you want new terms or to leave, notice has to go by certified mail (lease 3.3).</p>
+    </div>
+    <div class="draft">
+      <div class="hdr">To: Tara Okafor &lt;tokafor@millbrookcommercialprops.example&gt;<br>Subject: Lease renewal - 1840 Industrial Pkwy, Unit C</div>
+      <pre id="draft-lease-renewal">Hi Tara,
+
+Our lease renewal window is coming up. Before the notice date in Section 3.2, I&#39;d like to sit down and talk through renewal terms, including rent for the next term.
+
+Do you have time next week?
+
+Thanks,
+Dana Reyes
+Ridgeline Heating &amp; Air</pre>
+      <div class="btnrow">
+        <button type="button" data-copy="draft-lease-renewal">Copy draft</button>
+        <span class="note">Nothing is sent without your OK.</span>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="entry u-soon" id="item-plains-net">
+  <summary>
+    <div class="when">
+<b>Thu, Nov 5</b><span>In 22 days</span>    </div>
+    <div class="what">
+      <h3>Plains HVAC invoice 44871 due in full</h3>
+      <p class="cons">Invoice goes past due and your supplier may put the account on hold.</p>
+      <div class="chips">
+        <span class="chip">Money</span>
+      </div>
+    </div>
+    <div class="amt">$18,650</div>
+    <span class="more">Source, rule and next step</span>
+  </summary>
+  <div class="body">
+    <div class="row">
+      <span class="eyebrow">What the document says</span>
+      <blockquote>A 2% discount applies if payment is received within 10 days of invoice date; full balance due within 30 days of invoice date.</blockquote>
+      <div class="cite">
+        <span>INV-44871.pdf</span>
+        <span>Tue, Oct 6</span>
+        <span class="check">✓ quote matched word for word</span>
+      </div>
+    </div>
+    <div class="row rule-line">
+      <span class="eyebrow">How the date was set</span>
+      <p>
+Computed: 30 days after Oct 6, 2026 = <span class="num">Thursday, November 5, 2026</span>.
+      </p>
+    </div>
+    <div class="row">
+      <span class="eyebrow">Next step</span>
+      <p>Schedule payment.</p>
+    </div>
+  </div>
+</details>
+  </section>
+  <section class="group">
+    <span class="eyebrow">Later · 1</span>
+<details class="entry u-later" id="item-license-renewal">
+  <summary>
+    <div class="when">
+<b>Thu, Dec 31</b><span>In 78 days</span>    </div>
+    <div class="what">
+      <h3>Renew mechanical contractor license MC-2231</h3>
+      <p class="cons">$150 reinstatement fee, and all work under the license stops until it&#39;s reinstated.</p>
+      <div class="chips">
+        <span class="chip">Government</span>
+      </div>
+    </div>
+    <div class="amt">$150</div>
+    <span class="more">Source, rule and next step</span>
+  </summary>
+  <div class="body">
+    <div class="row">
+      <span class="eyebrow">What the document says</span>
+      <blockquote>Mechanical Contractor License #MC-2231 (Ridgeline Heating &amp; Air LLC) expires December 31, 2026.</blockquote>
+      <div class="cite">
+        <span>Email from City of Millbrook Development Services</span>
+        <span>Thu, Oct 1</span>
+        <span class="check">✓ quote matched word for word</span>
+      </div>
+    </div>
+    <div class="row rule-line">
+      <span class="eyebrow">How the date was set</span>
+      <p>
+Written in the document: <span class="num">Thursday, December 31, 2026</span>.      </p>
+    </div>
+    <div class="row">
+      <span class="eyebrow">Next step</span>
+      <p>Book your 8 hours of continuing education now; renewals open November 1.</p>
+    </div>
+  </div>
+</details>
+  </section>
+
+  <section class="group" aria-labelledby="h-pro">
+    <h2 id="h-pro">Call a professional about this</h2>
+    <p class="muted">These deadlines come from state law, not from a document, so the brief flags them instead of guessing a date.</p>
+<details class="entry u-pro" id="item-gibson-lien">
+  <summary>
+    <div class="when">
+<b>Set by law</b><span>Not computed</span>
+    </div>
+    <div class="what">
+      <h3>Protect your lien rights on Gibson Builders invoice 1093</h3>
+      <p class="cons">If the lien deadline passes while you wait on Gibson&#39;s draw, you may lose your strongest way to collect.</p>
+      <div class="chips">
+        <span class="chip">Money</span>
+      </div>
+    </div>
+    <div class="amt">$12,850</div>
+    <span class="more">Source, rule and next step</span>
+  </summary>
+  <div class="body">
+    <div class="row">
+      <span class="eyebrow">What the document says</span>
+      <blockquote>We&#39;ll get you paid once the owner releases funds, should be a couple weeks.</blockquote>
+      <div class="cite">
+        <span>Email from Rob Gibson</span>
+        <span>Wed, Sep 30</span>
+        <span class="check">✓ quote matched word for word</span>
+      </div>
+    </div>
+    <p class="pro-note">Lien and pre-lien notice deadlines are set by state law and are usually counted from the last day you furnished labor or materials. Your job log shows August 28. This brief does not compute statutory deadlines.</p>
+    <div class="row">
+      <span class="eyebrow">Next step</span>
+      <p>Call a construction attorney this week about your lien deadline, and send Rob a dated payment request.</p>
+    </div>
+    <div class="draft">
+      <div class="hdr">To: Rob Gibson &lt;rob@gibsonbuilders.example&gt;<br>Subject: Invoice 1093 - Oakmont townhomes - payment date</div>
+      <pre id="draft-gibson-lien">Rob,
+
+Following up on invoice 1093 ($12,850) for the Oakmont townhomes. Our work was completed August 28 and the invoice was due September 28.
+
+Can you give me a firm payment date this week? I need it to plan our cash and protect our position on the job.
+
+Thanks,
+Dana Reyes
+Ridgeline Heating &amp; Air</pre>
+      <div class="btnrow">
+        <button type="button" data-copy="draft-gibson-lien">Copy draft</button>
+        <span class="note">Nothing is sent without your OK.</span>
+      </div>
+    </div>
+  </div>
+</details>
+  </section>
+
+
+  <section class="pulse" aria-label="Today and receivables">
+    <div class="panel">
+      <span class="eyebrow">Today's schedule</span>
+      <ul class="list">
+        <li><span class="num">7:30 a.m.</span><span>Jensen furnace + coil install</span><span class="tag">Luis, Jordan</span></li>
+        <li><span class="num">10:00 a.m.</span><span>Maintenance route (4 stops)</span><span class="tag">Kayla</span></li>
+        <li><span class="num">1:00 p.m.</span><span>Estimate: Oakridge Dental rooftop unit replacement</span><span class="tag">Dana</span></li>
+        <li><span class="num">3:30 p.m.</span><span>Tech meeting</span><span class="tag">All</span></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <span class="eyebrow">Who owes you · $52,710</span>
+      <ul class="list">
+        <li class="ar"><span>Gibson Builders<br><span class="tag late">
+16 days past due
+</span></span>
+          <span class="num">$12,850</span></li>
+        <li class="ar"><span>Oakridge Dental<br><span class="tag ">
+Due Sat, Oct 17</span></span>
+          <span class="num">$1,460</span></li>
+        <li class="ar"><span>Halvorsen Construction<br><span class="tag ">
+On hold: waiting on your certificate of insurance
+</span></span>
+          <span class="num">$38,400</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <details class="quiet">
+    <summary>3 emails had deadlines that aren't yours, so I left them off</summary>
+    <ul class="ignored">
+      <li><strong>FINAL HOURS: 40% off GPS tracking for your trucks</strong><span class="muted">FleetTrack Pro · Marketing offer. The deadline is the seller&#39;s, not yours.</span></li>
+      <li><strong>Jensen parts in</strong><span class="muted">Luis Ortega · Internal update from your tech. Nothing owed.</span></li>
+      <li><strong>FINAL NOTICE: your vehicle warranty is about to expire</strong><span class="muted">Warranty Services Dept · Unsolicited sales pitch / likely spam.</span></li>
+    </ul>
+  </details>
+
+  <footer class="method">
+    <span class="eyebrow">How every entry was checked</span>
+    <ol>
+      <li>The model reads each thread and proposes obligations, with the sentence that creates each one.</li>
+      <li>Code confirms that sentence appears word for word in the document it cites. If it doesn't, the entry goes to review.</li>
+      <li>Code does all date math (90 days before, 21 days after, "by Friday") and all dollar math. The model never does.</li>
+      <li>Invoice amounts are matched against your books. Deadlines set by statute are flagged for a professional, never guessed.</li>
+    </ol>
+    <p>This brief tracks deadlines. It isn't legal, tax or accounting advice. Sample business and data are fictional.</p>
+  </footer>
+</main>
+
+<script>
+document.addEventListener("click", function (e) {
+  var b = e.target.closest("button[data-copy]");
+  if (!b) return;
+  var el = document.getElementById(b.getAttribute("data-copy"));
+  var text = el.innerText;
+  function done(msg) { var t = b.textContent; b.textContent = msg; setTimeout(function () { b.textContent = t; }, 1600); }
+  function fallback() {
+    var r = document.createRange(); r.selectNodeContents(el);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    done("Selected. Copy it now");
+  }
+  try {
+    navigator.clipboard.writeText(text).then(function () { done("Copied"); }, fallback);
+  } catch (err) { fallback(); }
+});
+// Opening a summary link should open its entry.
+function openFromHash() {
+  var id = location.hash.slice(1);
+  var el = id && document.getElementById(id);
+  if (el && el.tagName === "DETAILS") el.open = true;
+}
+window.addEventListener("hashchange", openFromHash);
+openFromHash();
+</script>
